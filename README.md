@@ -20,7 +20,7 @@ The demo asks for an access code, available on request from the repository owner
 
 | A blocked call, with the reason and the next time to check | A saved decision, with every check behind it |
 |---|---|
-| ![The Dial screen showing a blocked call](docs/screenshots/phase-4-final/desktop-dial-blocked.png) | ![The History screen showing one decision and its list of checks](docs/screenshots/phase-4-final/desktop-history-open.png) |
+| ![The Dial screen showing a blocked call](docs/screenshots/release/desktop-dial-blocked.png) | ![The History screen showing one decision and its list of checks](docs/screenshots/phase-4-final/desktop-history-open.png) |
 
 [See all desktop and mobile screenshots](docs/screenshots/phase-4-final)
 
@@ -62,11 +62,11 @@ Authorizing a call is one transaction:
 
 ## Verified test results
 
-Last full run: December 19, 2026, on the application code in this release.
+Last full run: December 19, 2026, from a clean install with Node.js 22 and npm 10.
 
 | Check | Result |
 |---|---|
-| Unit and component tests | 283 of 283 passed |
+| Unit and component tests | 287 of 287 passed |
 | Integration tests on real PostgreSQL | 143 of 143 passed |
 | Browser tests, desktop and mobile Chromium | 32 passed, 3 skipped by design |
 | Lint, type checks and production build | Passed |

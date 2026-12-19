@@ -60,6 +60,21 @@ export function whenFrom(iso: string, zone: string): When {
   };
 }
 
+/**
+ * The engine returns the first millisecond that passes. A frequency window
+ * includes its last instant, so a limit that clears just after 2:00 PM comes
+ * back as 2:00:00.001 and reads "After 2:00 PM". Any other part of a minute is
+ * rounded up, so the time shown is never too early.
+ */
+export function formatNextCheck(iso: string, zone: string): string {
+  const justBefore = inZone(iso, zone).minus({ milliseconds: 1 });
+  if (justBefore.toMillis() % 60_000 === 0) {
+    return `After ${formatMoment(justBefore.toISO()!, zone)}`;
+  }
+  const minute = new Date(Math.ceil(Date.parse(iso) / 60_000) * 60_000);
+  return formatMoment(minute.toISOString(), zone);
+}
+
 export const formatWhen = (when: When & { mode: "chosen" }) =>
   DateTime.fromISO(`${when.date}T${when.time}`, { locale: "en-US" }).toFormat("h:mm a, ccc, LLL d");
 

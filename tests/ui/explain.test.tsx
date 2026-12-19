@@ -1,8 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { DecisionPanel } from "@/components/decision-panel";
 import { type Evidence, evaluate } from "@/engine";
 import { callingHours, checkStatus, decisiveExemptions, exemptionNote, explanation, nextStep, plain, sortChecks } from "@/ui/explain";
-import { effectiveAt, formatTimes, nextWeekday, whenFrom } from "@/ui/format";
+import { effectiveAt, formatNextCheck, formatTimes, nextWeekday, whenFrom } from "@/ui/format";
 import { scenarios } from "@/demo/scenarios";
 import { agencyA, factsFor } from "../unit/support";
 
@@ -80,6 +83,55 @@ describe("explaining a decision", () => {
     expect(callingHours(evidence)).toEqual({
       opens: 480, closes: 1200, now: [1230], setBy: ["Oklahoma calling hours"], unconfirmed: false,
     });
+  });
+});
+
+describe("the next time to check", () => {
+  afterEach(cleanup);
+  const NY = "America/New_York";
+
+  /** The real engine's answer for three Florida calls in 24 hours, as shown. */
+  function blockedByLimit(firstCall: string) {
+    const scenario = scenarios.find((s) => factsFor(s).contact.state === "FL")!;
+    const facts = factsFor(scenario);
+    const attempts = [firstCall, "2026-12-15T17:00:00-05:00", "2026-12-16T09:00:00-05:00"].map((at) => ({
+      phoneNumberId: facts.phone.id, subject: facts.request.subject, effectiveAt: at,
+    }));
+    const at = "2026-12-16T10:00:00-05:00";
+    const limited = { ...facts, phone: { ...facts.phone, tzCandidates: [NY], onStateDnc: false }, attempts };
+    const check = (when: string) => evaluate(limited, agencyA(), when);
+    const onTryTime = vi.fn();
+    render(
+      <DecisionPanel result={{ ...check(at), effectiveAt: at, simulatedTime: true }} zones={[NY]} status="Preview" onTryTime={onTryTime} />,
+    );
+    return { check, onTryTime, nextCheckAt: check(at).nextCheckAt };
+  }
+
+  it("says “After 2:00 PM” when a limit clears just after it, and keeps the exact time", async () => {
+    const { check, onTryTime, nextCheckAt } = blockedByLimit("2026-12-15T14:00:00-05:00");
+    expect(screen.getByText("Next time to check: After 2:00 PM, Wed, Dec 16, their time")).toBeTruthy();
+    expect(screen.queryByText(/2:01/)).toBeNull();
+
+    // The engine is unchanged: 2:00 PM itself is still over the limit.
+    expect(nextCheckAt).toBe("2026-12-16T19:00:00.001Z");
+    const limit = (at: string) => check(at).evidence.find((e) => e.ruleKey === "FL-CONSERVATIVE-FREQ")!.result;
+    expect([limit("2026-12-16T19:00:00.000Z"), limit("2026-12-16T19:00:00.001Z")]).toEqual(["blocked", "pass"]);
+
+    await userEvent.click(screen.getByRole("button", { name: "Preview that time" }));
+    expect(onTryTime).toHaveBeenCalledWith("2026-12-16T19:00:00.001Z");
+  });
+
+  it("never shows a time that is too early when a limit clears mid-minute", () => {
+    blockedByLimit("2026-12-15T14:00:23.456-05:00");
+    expect(screen.getByText("Next time to check: 2:01 PM, Wed, Dec 16, their time")).toBeTruthy();
+  });
+
+  it("shows an opening time as it is", () => {
+    expect(formatNextCheck("2026-12-17T13:00:00.000Z", NY)).toBe("8:00 AM, Thu, Dec 17");
+  });
+
+  it("names the right day when a limit clears just after midnight", () => {
+    expect(formatNextCheck("2026-12-17T05:00:00.001Z", NY)).toBe("After 12:00 AM, Thu, Dec 17");
   });
 });
 

@@ -4,7 +4,7 @@ Setup, commands, API, limits and detailed assumptions. For an overview, see the 
 
 ## Setup
 
-1. Run `npm install`.
+1. With Node.js 22 and npm 10, run `npm ci`. It installs exactly what `package-lock.json` lists.
 2. In Neon, create one project with separate `development` and `test` branches. Keep both apart from `production`.
 3. Run `cp .env.example .env.local` and fill in the direct (non-pooled) connection strings:
    - `DATABASE_URL`: the `development` branch
@@ -78,6 +78,16 @@ This protects a small portfolio demo. It is not a user account system.
 - **Retention:** nothing is ever deleted, because decisions and opt-outs are append-only. A workspace closes after 7 days, but its rows stay and count toward the 200. When that limit is reached, the demo stops taking new visitors until it gets a new database branch, or the limit is raised.
 - **Wrong codes** are limited to 10 tries in 10 minutes for each address, counted separately in each server process. That slows guessing but doesn't prevent it, so use a long random code.
 - **Not limited:** previews and reads by someone who already has a session. Change the code if it spreads too far.
+
+## Changing dependencies
+
+Use npm 10, for example `npx npm@10 install <package>`. `vite`, which `vitest` uses, has `esbuild` 0.28 as an optional peer. npm 11 leaves that version out when it rewrites `package-lock.json`, and then `npm ci` fails on npm 10. Before committing a changed lockfile, run `npx npm@10 ci` in a fresh copy.
+
+## Future improvements
+
+**Structured evidence for the screens.** `src/ui/explain.ts` reads calling hours, local times and limited coverage out of the engine's evidence sentences with regular expressions. The wording is therefore a hidden contract: rewording a sentence in the engine can remove or change what the screen shows. Tests cover the current wording, and no decision depends on this parsing.
+
+The better design is for the engine to return those values as typed fields beside the sentence, such as the window's opening and closing times and the local time checked. Stored decisions are never rewritten, so the screens would still need the current parsing for older records. It also needs a new engine version. It is left out of this release on purpose.
 
 ## Dependency audit (2026-12-19)
 

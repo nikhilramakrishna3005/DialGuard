@@ -13,7 +13,7 @@ import {
   type HoursView,
   nextStep,
 } from "@/ui/explain";
-import { formatDay, formatTime, formatTimes } from "@/ui/format";
+import { formatDay, formatNextCheck, formatTimes } from "@/ui/format";
 import { ArrowIcon, OutcomeIcon } from "./icons";
 
 const FIELDS: Record<Outcome, string> = {
@@ -68,7 +68,7 @@ export function DecisionPanel({ result, zones, status, children, onTryTime }: Pr
       </div>
       {nextCheckAt && (
         <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[17px] font-semibold">
-          <span>Next time to check: {nextTime(nextCheckAt, zones)}</span>
+          <span>Next time to check: {formatNextCheck(nextCheckAt, zones[0])}, their time</span>
           {onTryTime && (
             <button
               type="button"
@@ -88,12 +88,6 @@ export function DecisionPanel({ result, zones, status, children, onTryTime }: Pr
       {children && <div className="mt-6">{children}</div>}
     </section>
   );
-}
-
-/** Rounded up, because the engine can return a moment just after a minute. */
-function nextTime(iso: string, zones: string[]) {
-  const rounded = new Date(Math.ceil(Date.parse(iso) / 60_000) * 60_000).toISOString();
-  return `${formatTime(rounded, zones[0])}, ${formatDay(rounded, zones[0])}, their time`;
 }
 
 const DAY = 24 * 60;
