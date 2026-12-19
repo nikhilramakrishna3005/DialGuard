@@ -1,6 +1,6 @@
 # Deployment checklist
 
-Nothing here has been run yet. Do the steps in order: Vercel deploys as soon as it is connected, so the database and settings come first.
+The demo is live at https://dial-guard.vercel.app/. Follow these steps to set it up again elsewhere, in order: Vercel deploys as soon as it is connected, so the database and settings come first.
 
 ## 1. GitHub
 
@@ -67,4 +67,4 @@ On an empty database the seed reports 2 `organizations` and 0 `demo_workspaces`.
 
 Set `DEMO_MODE=false` and redeploy, because Vercel applies settings only to new deployments. To end every session but stay open, change `DEMO_ACCESS_CODE` and redeploy. Earlier deployments keep their old settings at their own URLs, so delete those deployments too.
 
-Storage can't grow without limit: 200 full workspaces take roughly 200 MB. README explains the limits and what happens when they are reached.
+Storage can't grow without limit: 200 full workspaces take roughly 200 MB. [Development and reference](development.md#access-and-visitor-workspaces) explains the limits and what happens when they are reached.

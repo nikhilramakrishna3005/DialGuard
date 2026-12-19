@@ -42,7 +42,7 @@ An independent, synthetic-data prototype of an explainable, tenant-aware pre-dia
 - Pages belong in `src/app/(demo)`. `src/proxy.ts` closes every page except `/enter`.
 - Call `claimWrite()` before any service that writes. Workspaces are never deleted or reset; `LIMITS` in `src/server/provision.ts` bounds storage.
 - Tests that need committed data use `useTemporaryDatabase()`, which creates and drops its own database on the test branch.
-- Integration tests leave a small fixture on the test branch (see README). Never add resets.
+- Integration tests leave a small fixture on the test branch (see `docs/development.md`). Never add resets.
 - Database access goes through `src/db/client.ts` (`drizzle-orm/neon-serverless`, WebSocket Pool). Do not switch to `neon-http`: it has no interactive transactions.
 - The UI is in `src/components` and `src/ui`. It imports only types from `src/server`, and calls the API through `src/ui/api.ts`.
 - The UI never decides, predicts or hardcodes an outcome. `src/ui/scenarios.ts` holds inputs only.
