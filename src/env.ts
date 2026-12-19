@@ -18,3 +18,13 @@ export function readDatabaseUrl(
   }
   return value;
 }
+
+/**
+ * Demo mode enables the API, its demo identity header and simulated call times.
+ * It is off unless set to exactly "true".
+ */
+export function isDemoMode(
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  return env.DEMO_MODE === "true";
+}

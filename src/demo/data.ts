@@ -42,6 +42,8 @@ export type ContactSeed = {
   lastPurchaseAt?: string;
   lastInquiryAt?: string;
   phones: { e164: string; tz: string[]; onStateDnc: boolean | null }[];
+  /** Recorded requests for a call. Contact-wide when `phone` is not set. */
+  callRequests?: { phone?: number; at: string; source: string }[];
   /** Past calls, in order. `phone` is an index into `phones`. */
   attempts?: { rep: RepKey; phone: number; subject: Subject; at: string }[];
   /** Number-specific when `phone` is set, otherwise contact-wide. */
@@ -73,6 +75,7 @@ export const demoContacts = {
     state: "OK",
     basis: "requested",
     lastInquiryAt: "2026-12-14T11:00:00-06:00",
+    callRequests: [{ at: "2026-12-14T11:00:00-06:00", source: "web_form" }],
     phones: [{ e164: "+14055550103", tz: CENTRAL, onStateDnc: null }],
   },
   flCold: {
@@ -108,6 +111,7 @@ export const demoContacts = {
     state: "FL",
     basis: "requested",
     lastInquiryAt: "2026-12-14T13:00:00-05:00",
+    callRequests: [{ phone: 0, at: "2026-12-14T13:00:00-05:00", source: "web_form" }],
     phones: [{ e164: "+13055550105", tz: EASTERN, onStateDnc: true }],
   },
   flTwoZones: {

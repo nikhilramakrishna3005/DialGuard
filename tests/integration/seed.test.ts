@@ -1,23 +1,14 @@
 import { randomUUID } from "node:crypto";
 
-import { and, eq, getTableName, is, isNull, sql } from "drizzle-orm";
-import { PgTable } from "drizzle-orm/pg-core";
+import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { afterAll, expect, it } from "vitest";
 
 import { getDb } from "@/db/client";
 import * as schema from "@/db/schema";
-import { AGENCY_A_ID, AGENCY_B_ID, type Executor, seedDemo, seedOrg } from "@/db/seed";
-import { rolledBack, ruleRow } from "./helpers";
+import { AGENCY_A_ID, AGENCY_B_ID, seedDemo, seedId, seedOrg } from "@/db/seed";
+import { countRows, rolledBack, ruleRow } from "./helpers";
 
 afterAll(() => getDb().$client.end());
-
-async function countRows(tx: Executor) {
-  const counts: Record<string, number> = {};
-  for (const table of Object.values(schema)) {
-    if (is(table, PgTable)) counts[getTableName(table)] = await tx.$count(table);
-  }
-  return counts;
-}
 
 it("changes nothing when repeated, even after new activity", () =>
   rolledBack(async (tx) => {
@@ -142,22 +133,32 @@ it("replaces an older active version without changing its rules", () =>
     expect(await v1Rules()).toEqual(before);
   }));
 
-it("replaces statutory v1 with v2 and keeps v1 as it was", () =>
+it("replaces statutory v1 to v3 with v4 and keeps them as they were", () =>
   rolledBack(async (tx) => {
     const isStatutory = eq(schema.policySets.layer, "statutory");
     expect(await tx.$count(schema.policySets, isStatutory)).toBe(0);
-    const [v1] = await tx
-      .insert(schema.policySets)
-      .values({ orgId: null, layer: "statutory", version: 1 })
-      .returning();
-    await tx.insert(schema.policyRules).values(ruleRow(v1.id));
-    await tx
-      .update(schema.policySets)
-      .set({ status: "active" })
-      .where(eq(schema.policySets.id, v1.id));
-    const v1Rules = () =>
-      tx.select().from(schema.policyRules).where(eq(schema.policyRules.policySetId, v1.id));
-    const before = await v1Rules();
+    // The history a database seeded with each earlier version has.
+    const ids: string[] = [];
+    for (const version of [1, 2, 3]) {
+      const [set] = await tx
+        .insert(schema.policySets)
+        .values({ orgId: null, layer: "statutory", version })
+        .returning();
+      ids.push(set.id);
+      await tx.insert(schema.policyRules).values(ruleRow(set.id));
+      const move = (status: "active" | "retired") =>
+        tx.update(schema.policySets).set({ status }).where(eq(schema.policySets.id, set.id));
+      await move("active");
+      if (version < 3) await move("retired");
+    }
+    const oldRules = () =>
+      tx
+        .select()
+        .from(schema.policyRules)
+        .where(inArray(schema.policyRules.policySetId, ids))
+        .orderBy(schema.policyRules.id);
+    const before = await oldRules();
+    expect(before).toHaveLength(3);
 
     await seedDemo(tx);
     expect(
@@ -168,9 +169,30 @@ it("replaces statutory v1 with v2 and keeps v1 as it was", () =>
         .orderBy(schema.policySets.version),
     ).toEqual([
       { version: 1, status: "retired" },
-      { version: 2, status: "active" },
+      { version: 2, status: "retired" },
+      { version: 3, status: "retired" },
+      { version: 4, status: "active" },
     ]);
-    expect(await v1Rules()).toEqual(before);
+    expect(await oldRules()).toEqual(before);
+  }));
+
+it("adds call requests to contacts seeded before they existed", () =>
+  rolledBack(async (tx) => {
+    const orgId = randomUUID();
+    await tx.insert(schema.organizations).values({ id: orgId, name: "Older org" });
+    const contactId = seedId(orgId, "contact", "okRequested");
+    await tx
+      .insert(schema.contacts)
+      .values({ id: contactId, orgId, name: "Older contact", state: "OK", solicitationBasis: "requested", opSeq: 7 });
+    await seedOrg(tx, orgId);
+    await seedOrg(tx, orgId);
+    const rows = await tx
+      .select()
+      .from(schema.callRequests)
+      .where(eq(schema.callRequests.contactId, contactId));
+    expect(rows).toMatchObject([{ orgId, phoneNumberId: null, source: "web_form" }]);
+    const [contact] = await tx.select().from(schema.contacts).where(eq(schema.contacts.id, contactId));
+    expect(contact.opSeq).toBe(7);
   }));
 
 it("seeds a third, independent organization for a sandbox", () =>

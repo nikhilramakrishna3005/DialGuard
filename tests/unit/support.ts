@@ -21,7 +21,7 @@ const toRule = (rule: PolicyRuleSeed) => ({
 const snapshot = (agencyRules: PolicyRuleSeed[]): PolicySnapshot => ({
   sets: [
     { id: "mandatory", orgId: null, layer: "mandatory", version: 1, rules: mandatoryRules.map(toRule) },
-    { id: "statutory", orgId: null, layer: "statutory", version: 2, rules: statutoryRules.map(toRule) },
+    { id: "statutory", orgId: null, layer: "statutory", version: 4, rules: statutoryRules.map(toRule) },
     { id: "agency", orgId: ORG, layer: "agency", version: 2, rules: agencyRules.map(toRule) },
   ],
 });
@@ -65,6 +65,14 @@ export function factsFor(scenario: Scenario, orgId = ORG): Facts {
       tzCandidates: contact.phones[scenario.phone].tz,
       onStateDnc: contact.phones[scenario.phone].onStateDnc,
     },
+    callRequests: (contact.callRequests ?? []).map((request) => ({
+      orgId,
+      contactId: scenario.contact,
+      phoneNumberId:
+        request.phone === undefined ? null : `phone-${request.phone}`,
+      requestedAt: request.at,
+      source: request.source,
+    })),
     optOuts: !optOut
       ? []
       : optOut.phone === undefined
@@ -112,6 +120,7 @@ export function baseFacts(): Facts {
       tzCandidates: ["America/Chicago"],
       onStateDnc: false,
     },
+    callRequests: [],
     optOuts: [],
     attempts: [],
   };

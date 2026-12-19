@@ -28,12 +28,17 @@ An independent, synthetic-data prototype of an explainable, tenant-aware pre-dia
 ## Implementation notes
 
 - The plan is `docs/implementation-plan.md`. Its Amendments section overrides the rest of it, and the rules above override both.
-- Triggers live in migrations `0001` and `0002` in `drizzle/`, not in `src/db/schema.ts`.
-- `opt_outs`, `decisions` and `audit_events` are append-only.
+- Triggers live in migrations `0001`, `0002` and `0004` in `drizzle/`, not in `src/db/schema.ts`.
+- `opt_outs`, `call_requests`, `decisions` and `audit_events` are append-only.
 - To change seeded policy rules, publish a new version in `src/db/seed.ts`. Never edit a released version.
 - `src/engine` is pure: it may import only luxon, zod and its own files, and never reads the clock. ESLint enforces this.
 - State coverage is in `src/engine/coverage.ts`, and call subjects are `subjectSchema` in `src/engine/types.ts`. Validate subjects at the API boundary; never accept free text.
 - Bump `ENGINE_VERSION` when a change can alter an evaluation.
+- Services are in `src/server`. Writes take the idempotency key lock, then the contact row lock. Keep that order, and read facts only after the contact lock.
+- Business endpoints go through `handle()` in `src/server/http.ts`, which refuses everything unless `DEMO_MODE=true`. Never bypass it.
+- The engine must keep replaying `tests/unit/fixtures/engine-0.2.0.json`. Never regenerate that file.
+- `x-demo-rep` is not authentication. Derive the organization from the rep; never accept one from the client.
+- Tests that need committed data use `useTemporaryDatabase()`, which creates and drops its own database on the test branch.
 - Integration tests leave a small fixture on the test branch (see README). Never add resets.
 - Database access goes through `src/db/client.ts` (`drizzle-orm/neon-serverless`, WebSocket Pool). Do not switch to `neon-http`: it has no interactive transactions.
 - Cache Components is enabled, so routes must not export `runtime` or `dynamic`. Node.js is the default runtime. Call `await connection()` in handlers that must run per request.

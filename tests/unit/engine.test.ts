@@ -8,6 +8,7 @@ import {
   type PolicySnapshot,
   type Subject,
 } from "@/engine";
+import recorded from "./fixtures/engine-0.2.0.json";
 import {
   agencyA,
   agencyB,
@@ -104,6 +105,99 @@ describe("federal business relationship (FED-HOURS)", () => {
   });
 });
 
+describe("call requests", () => {
+  const LATE = "2026-12-16T21:30:00-06:00";
+  const request = (patch: Partial<Facts["callRequests"][number]> = {}) => ({
+    orgId: "org-a",
+    contactId: "contact",
+    phoneNumberId: null,
+    requestedAt: "2026-12-10T12:00:00-06:00",
+    source: "web_form",
+    ...patch,
+  });
+  type Case = [string, Partial<Facts["contact"]>, Facts["callRequests"], string];
+  const requested = { solicitationBasis: "requested" as const };
+  const cold = { solicitationBasis: "cold" as const };
+
+  it.each<Case>([
+    ["contact-wide request", requested, [request()], "not_applicable"],
+    ["request for this number", requested, [request({ phoneNumberId: "phone-0" })], "not_applicable"],
+    ["request exactly 30 days old", requested, [request({ requestedAt: "2026-11-16T21:30:00-06:00" })], "not_applicable"],
+    ["request one millisecond older than 30 days", cold, [request({ requestedAt: "2026-11-16T21:29:59.999-06:00" })], "applies"],
+    ["request one millisecond before the call", requested, [request({ requestedAt: "2026-12-16T21:29:59.999-06:00" })], "not_applicable"],
+    ["expired request, then a new one", requested, [request({ requestedAt: "2015-01-01T00:00:00Z" }), request()], "not_applicable"],
+    ["expired request and a future one", requested, [request({ requestedAt: "2015-01-01T00:00:00Z" }), request({ requestedAt: "2027-01-01T00:00:00Z" })], "unknown"],
+    // The request has expired, but the relationship evidence is still missing.
+    ["expired request, relationship not known", requested, [request({ requestedAt: "2015-01-01T00:00:00Z" })], "unknown"],
+    ["evidence without the label", cold, [request()], "not_applicable"],
+    ["one valid request among invalid ones", requested, [request({ orgId: "org-b" }), request({ requestedAt: "2027-01-01T00:00:00Z" }), request()], "not_applicable"],
+    ["label only", requested, [], "unknown"],
+    ["label and a recent inquiry", { ...requested, relationshipTerminatedAt: "2026-12-12T00:00:00Z", lastInquiryAt: "2026-12-10T00:00:00Z" }, [], "unknown"],
+    ["request in the future", requested, [request({ requestedAt: "2026-12-16T21:30:01-06:00" })], "unknown"],
+    ["request at the moment of the call", requested, [request({ requestedAt: LATE })], "unknown"],
+    ["future request on a cold contact", cold, [request({ requestedAt: "2027-01-01T00:00:00Z" })], "unknown"],
+    ["request for another number", requested, [request({ phoneNumberId: "phone-1" })], "unknown"],
+    ["request to another seller", requested, [request({ orgId: "org-b" })], "unknown"],
+    ["request from another contact", requested, [request({ contactId: "someone" })], "unknown"],
+    ["request for another number, cold contact", cold, [request({ phoneNumberId: "phone-1" })], "applies"],
+    ["unknown basis", { solicitationBasis: "unknown" }, [], "unknown"],
+  ])("%s", (_name, contact, callRequests, applicability) => {
+    const fed = rule("FED-HOURS", facts({ contact, callRequests }), LATE);
+    expect(fed.applicability).toBe(applicability);
+    const fl = facts({
+      contact: { ...contact, state: "FL", relationshipTerminatedAt: null, lastInquiryAt: null },
+      phone: { onStateDnc: true },
+      callRequests,
+    });
+    expect(rule("FL-DNC", fl, LATE).applicability).toBe(applicability);
+  });
+
+  it("takes the period from the policy, in 24-hour days from effectiveAt", () => {
+    const at = "2027-03-15T22:00:00-05:00";
+    const check = (unlessRequested: unknown, requestedAt: string) => {
+      const policy = agencyA();
+      policy.sets[1].rules = policy.sets[1].rules.map((r) => {
+        const fed = r as { ruleKey: string; applicability: object };
+        return fed.ruleKey === "FED-HOURS" ? { ...fed, applicability: { ...fed.applicability, unlessRequested } } : fed;
+      });
+      const f = facts({ contact: cold, callRequests: [request({ requestedAt })] });
+      return rule("FED-HOURS", f, at, policy).applicability;
+    };
+    // The clocks change on March 14, so 7 days ago is 21:00 local, not 22:00.
+    expect(check({ withinDays: 7 }, "2027-03-08T21:00:00-06:00")).toBe("not_applicable");
+    expect(check({ withinDays: 7 }, "2027-03-08T20:59:59-06:00")).toBe("applies");
+    expect(check({ withinDays: 30 }, "2027-03-08T20:59:59-06:00")).toBe("not_applicable");
+    // Statutory v3 had no limit.
+    expect(check(true, "2015-01-01T00:00:00Z")).toBe("not_applicable");
+  });
+
+  it("notes that the period is a prototype policy", () => {
+    expect(rule("FED-HOURS", facts(), LATE).interpretationNote).toBe(
+      "A recorded call request counts for 30 days. This is a conservative prototype policy, not a legal requirement",
+    );
+  });
+
+  it("a label without evidence needs review instead of passing", () => {
+    const f = facts({ contact: { state: "FL", ...requested }, phone: { onStateDnc: true } });
+    expect(evaluate(f, agencyA(), TEN_AM)).toMatchObject({
+      outcome: "review_required",
+      message: "Check needed: there is no confirmed record that this contact asked for a call.",
+    });
+  });
+
+  it("never outranks an opt-out", () => {
+    const f = facts({ contact: requested, callRequests: [request()], optOuts: [{ scope: "contact" }] });
+    expect(evaluate(f, agencyA(), TEN_AM).outcome).toBe("blocked");
+  });
+
+  it("records the source and time in the evidence", () => {
+    expect(rule("FED-HOURS", facts({ callRequests: [request()] }), LATE)).toMatchObject({
+      exemption: "requested",
+      applicabilityDetail: "The contact requested a call on any number (source: web_form, 2026-12-10T18:00:00.000Z)",
+    });
+  });
+});
+
 describe("state business relationships", () => {
   const OLD_PURCHASE = "2015-01-01T00:00:00Z";
   const cases: [string, Partial<Facts["contact"]>, string, string][] = [
@@ -196,6 +290,7 @@ describe("mandatory opt-out", () => {
         lastPurchaseAt: "2026-12-01T00:00:00Z",
         lastInquiryAt: "2026-12-01T00:00:00Z",
       },
+      callRequests: [{ orgId: "org-a", contactId: "contact", phoneNumberId: null, requestedAt: "2026-12-01T00:00:00Z", source: "web_form" }],
       optOuts: [{ scope: "contact" }],
     });
     const result = evaluate(f, agencyA(), TEN_AM);
@@ -253,7 +348,8 @@ describe("state coverage", () => {
 
   it("can't be exempted in an unsupported state", () => {
     const contact = { solicitationBasis: "requested" as const, lastPurchaseAt: "2026-12-01T00:00:00Z" };
-    expect(evaluate(inState("CA", { contact }), agencyA(), TEN_AM).outcome).toBe("review_required");
+    const callRequests = [{ orgId: "org-a", contactId: "contact", phoneNumberId: null, requestedAt: "2026-12-01T00:00:00Z", source: "web_form" }];
+    expect(evaluate(inState("CA", { contact, callRequests }), agencyA(), TEN_AM).outcome).toBe("review_required");
   });
 
   it("a block outranks an unsupported state", () => {
@@ -492,6 +588,8 @@ describe("invalid input is never allowed", () => {
     ["unknown exemption", patchRule("FED-HOURS", { applicability: { states: "*", exemptions: ["vip"] } }), /Malformed rule FED-HOURS/],
     ["unknown condition", patchRule("FED-HOURS", { applicability: { states: "*", counties: ["Dade"] } }), /Malformed rule FED-HOURS/],
     ["label-only relationship from statutory v1", patchRule("FED-HOURS", { applicability: { states: "*", excludeBases: ["requested", "existing_relationship"] } }), /Malformed rule FED-HOURS/],
+    ["label-only request from statutory v2", patchRule("FED-HOURS", { applicability: { states: "*", excludeBases: ["requested"] } }), /Malformed rule FED-HOURS/],
+    ["request period of zero days", patchRule("FED-HOURS", { applicability: { states: "*", unlessRequested: { withinDays: 0 } } }), /Malformed rule FED-HOURS/],
     ["conditional opt-out rule", patchRule("OPTOUT-SELLER", { applicability: { states: ["OK"] } }), /mandatory and unconditional/],
     ["a rule using the reserved coverage key", patchRule("AG-DAILY", { ruleKey: "COVERAGE" }), /Duplicate rule key COVERAGE/],
     ["duplicate rule keys", patchRule("AG-DAILY", { ruleKey: "AG-WINDOW" }), /Duplicate rule key AG-WINDOW/],
@@ -508,6 +606,7 @@ describe("invalid input is never allowed", () => {
     ["unsupported call type", facts({ request: { callType: "service_call" as "commercial_solicitation" } }), /request\.callType/],
     ["missing state", facts({ contact: { state: undefined } }), /contact\.state/],
     ["opt-outs not loaded", facts({ optOuts: undefined }), /optOuts/],
+    ["call requests not loaded", facts({ callRequests: undefined }), /callRequests/],
     ["attempts not loaded", facts({ attempts: undefined }), /attempts/],
     ["invalid attempt time", facts({ attempts: [attempt("yesterday")] }), /attempts\.0\.effectiveAt/],
     ["no facts", null as unknown as Facts, /facts/],
@@ -516,6 +615,16 @@ describe("invalid input is never allowed", () => {
   it.each(["", "now", "2026-12-16", "2026-12-16T10:00:00"])("effectiveAt %j", (at) =>
     expectReview(facts(), agencyA(), /Invalid effectiveAt/, at),
   );
+});
+
+describe("historical decisions", () => {
+  // Recorded with engine 0.2.0 and statutory v3. Never regenerate this file: if
+  // this test fails, the engine can no longer replay stored decisions.
+  it.each(recorded.decisions)("$id recorded with engine 0.2.0 replays the same", ({ facts: f, evaluation }) => {
+    expect(evaluation.engineVersion).toBe("0.2.0");
+    const replayed = evaluate(f as Facts, recorded.policySnapshot as PolicySnapshot, evaluation.effectiveAt);
+    expect({ ...replayed, engineVersion: "0.2.0" }).toEqual(evaluation);
+  });
 });
 
 describe("determinism", () => {

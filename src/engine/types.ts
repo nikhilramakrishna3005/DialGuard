@@ -67,6 +67,19 @@ export const factsSchema = z
       tzCandidates: z.array(z.string()).min(1),
       onStateDnc: z.boolean().nullable(),
     }),
+    /**
+     * Recorded requests for a call. The basis "requested" is only a label; the
+     * rules need one of these. A null phoneNumberId covers all numbers.
+     */
+    callRequests: z.array(
+      z.object({
+        orgId: z.string().min(1),
+        contactId: z.string().min(1),
+        phoneNumberId: z.string().min(1).nullable(),
+        requestedAt: instant,
+        source: z.string().min(1),
+      }),
+    ),
     /** Every opt-out recorded for this contact. */
     optOuts: z.array(
       z.discriminatedUnion("scope", [
@@ -96,6 +109,8 @@ export const exemptionSchema = z.enum([
 ]);
 export type Exemption = z.infer<typeof exemptionSchema>;
 
+const count = z.number().int().positive();
+
 // strictObject: a condition the engine doesn't understand makes the rule
 // malformed. It must never be ignored silently.
 const applicabilitySchema = z.strictObject({
@@ -104,16 +119,18 @@ const applicabilitySchema = z.strictObject({
     z.array(z.string().regex(/^[A-Z]{2}$/)).min(1),
   ]),
   callTypes: z.array(z.literal("commercial_solicitation")).min(1).optional(),
-  // Relationship labels are not accepted here. Relationships need evidence, so
-  // they are exemptions.
-  excludeBases: z.array(z.literal("requested")).min(1).optional(),
+  // The rule covers unsolicited calls only. Needs a recorded call request, not
+  // the basis label, made within the given number of days. `true` means no
+  // limit. Only statutory v3 used it, and it stays so v3 decisions can be
+  // replayed.
+  unlessRequested: z
+    .union([z.literal(true), z.strictObject({ withinDays: count })])
+    .optional(),
   exemptions: z.array(exemptionSchema).min(1).optional(),
 });
 export type Applicability = z.infer<typeof applicabilitySchema>;
 
 const localTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
-const count = z.number().int().positive();
-
 const ruleBase = z.object({
   ruleKey: z.string().min(1),
   ruleGroup: z.string().nullable(),

@@ -1,8 +1,10 @@
-import { agree, localTime, toMillis } from "./time";
+import { agree, localTime, toIso, toMillis } from "./time";
 import type { Exemption, Facts } from "./types";
 
 // Each predicate answers yes, no or unknown. "yes" removes only the rule that
 // lists the exemption. Nothing here can affect opt-outs.
+
+const DAY = 86_400_000;
 
 export type Answer = "yes" | "no" | "unknown";
 export type ExemptionResult = { answer: Answer; detail: string };
@@ -59,6 +61,53 @@ function insuranceLicenseInScope({ facts, at, zones }: Context) {
         "unknown",
         `The only active license covering ${line} is from another state`,
       );
+}
+
+/**
+ * Whether the contact asked this seller for a call on this number. An inquiry
+ * date or a "requested" label alone never answers yes. A request counts for
+ * `withinDays` periods of 24 hours, including the last instant. The limit comes
+ * from the policy rule; it is a prototype choice, not a legal period.
+ */
+export function callRequested(
+  { facts, at }: Context,
+  withinDays: number | null,
+): ExemptionResult {
+  const oldest = withinDays === null ? -Infinity : at - withinDays * DAY;
+  const { contact, phone } = facts;
+  const relevant = facts.callRequests.filter(
+    (request) =>
+      request.orgId === facts.orgId &&
+      request.contactId === contact.id &&
+      (request.phoneNumberId === null || request.phoneNumberId === phone.id),
+  );
+  const valid = relevant.find((r) => {
+    const requestedAt = toMillis(r.requestedAt);
+    return requestedAt < at && requestedAt >= oldest;
+  });
+  if (valid) {
+    return result(
+      "yes",
+      `The contact requested a call ${valid.phoneNumberId === null ? "on any number" : "on this number"} (source: ${valid.source}, ${toIso(toMillis(valid.requestedAt))})`,
+    );
+  }
+  if (relevant.some((r) => toMillis(r.requestedAt) >= at)) {
+    return result("unknown", "The recorded call request does not predate the call");
+  }
+  if (relevant.length > 0) {
+    return result("no", `The recorded call request is more than ${withinDays} days old`);
+  }
+  switch (contact.solicitationBasis) {
+    case "requested":
+      return result(
+        "unknown",
+        "Marked as requested, but no request from this contact covers this number",
+      );
+    case "unknown":
+      return result("unknown", "It is not known whether the call was requested");
+    default:
+      return result("no", "No call request covers this number");
+  }
 }
 
 const OTHER_SELLER = result(

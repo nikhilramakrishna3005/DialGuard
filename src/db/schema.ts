@@ -18,7 +18,7 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
-import type { Applicability, RuleParams, Subject } from "../engine/types";
+import type { Applicability, Evidence, RuleParams, Subject } from "../engine/types";
 
 // Tenant isolation: parents expose unique (org_id, id), and children reference
 // them with composite foreign keys. Rows that name both a contact and a phone
@@ -26,7 +26,7 @@ import type { Applicability, RuleParams, Subject } from "../engine/types";
 // to that contact.
 //
 // Triggers (policy immutability, append-only tables) live in the hand-written
-// migrations 0001 and 0002 in drizzle/, because Drizzle cannot express them.
+// migrations 0001, 0002 and 0004 in drizzle/, because Drizzle cannot express them.
 
 export const solicitationBasis = pgEnum("solicitation_basis", [
   "requested",
@@ -274,6 +274,39 @@ export const optOuts = pgTable(
   ],
 );
 
+// Evidence that a contact asked this seller for a call. Append-only. A null
+// phone number covers all of the contact's numbers.
+export const callRequests = pgTable(
+  "call_requests",
+  {
+    id: id(),
+    orgId: uuid().notNull(),
+    contactId: uuid().notNull(),
+    phoneNumberId: uuid(),
+    requestedAt: instant().notNull(),
+    source: text().notNull(),
+    processedAt: processedAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: "call_requests_contact_fk",
+      columns: [t.orgId, t.contactId],
+      foreignColumns: [contacts.orgId, contacts.id],
+    }),
+    foreignKey({
+      name: "call_requests_contact_number_fk",
+      columns: [t.orgId, t.contactId, t.phoneNumberId],
+      foreignColumns: [
+        phoneNumbers.orgId,
+        phoneNumbers.contactId,
+        phoneNumbers.id,
+      ],
+    }),
+    index("call_requests_contact_idx").on(t.orgId, t.contactId),
+    check("call_requests_source_check", sql`length(trim(${t.source})) > 0`),
+  ],
+);
+
 export const callAttempts = pgTable(
   "call_attempts",
   {
@@ -344,11 +377,18 @@ export const decisions = pgTable(
     opSeq: opSeq().notNull(),
     effectiveAt: instant().notNull(),
     processedAt: processedAt(),
+    // True when the caller chose effective_at. Such a decision says nothing
+    // about calling now.
+    timeSimulated: boolean().notNull(),
     outcome: decisionOutcome().notNull(),
     engineVersion: text().notNull(),
     policySnapshot: jsonb().notNull(),
     inputSnapshot: jsonb().notNull(),
-    evidence: jsonb().notNull(),
+    evidence: jsonb().$type<Evidence[]>().notNull(),
+    // The rest of the evaluation, so a retry can return it without recomputing.
+    message: text().notNull(),
+    nextCheckAt: instant(),
+    problems: jsonb().$type<string[]>().notNull(),
     attemptId: uuid(),
     idempotencyKey: text().notNull(),
   },
@@ -392,6 +432,10 @@ export const decisions = pgTable(
     check(
       "decisions_attempt_check",
       sql`(${t.outcome} = 'allowed') = (${t.attemptId} is not null)`,
+    ),
+    check(
+      "decisions_time_simulated_check",
+      sql`${t.timeSimulated} or ${t.effectiveAt} = ${t.processedAt}`,
     ),
     check("decisions_op_seq_check", sql`${t.opSeq} > 0`),
   ],

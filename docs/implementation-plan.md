@@ -29,11 +29,11 @@ Check these cases in order and use the first that matches:
 | A date is missing, and the basis is not `cold` | Unknown: the facts are incomplete | Unknown |
 | Anything else, such as expired dates, or no dates on a `cold` contact | Not established | Applies, unless the call was requested |
 
-Unknown applicability follows the normal truth table: a passing check passes, and a failing or unknown check gives `review_required`. Prior express invitation or permission (`requested`) remains a separate exclusion.
+Unknown applicability follows the normal truth table: a passing check passes, and a failing or unknown check gives `review_required`. Prior express invitation or permission (`requested`) remains a separate exclusion, and it needs its own evidence under [A11](#a11-call-request-evidence-phase-3).
 
 A `cold` basis records that there is no relationship, so missing dates on a cold contact are confirmed absence, not missing evidence. `contacts.relationship_terminated_at` records a termination. After one, no purchase or inquiry qualifies until that date is cleared.
 
-Statutory v2 implements this with the exemption `federal_established_business_relationship`. Statutory v1, which exempted on the label alone, is retired and unchanged. The engine rejects v1's label-based conditions as malformed.
+The exemption `federal_established_business_relationship` implements this from statutory v2 onward. Statutory v1, which exempted on the label alone, is retired and unchanged. The engine rejects label-based conditions as malformed.
 
 The tax-exempt nonprofit exemption is out of scope. No nonprofit scenarios, data or rules are modelled.
 
@@ -113,6 +113,59 @@ Even a modeled state has only the rules listed in this plan. `allowed` is never 
 The shared `subjectSchema` in `src/engine/types.ts` lists the call subjects: `final_expense` and `mortgage_protection`. This is the prototype's modeled subject taxonomy, taken from the demo fixtures. It is not an industry or legal classification, and it doesn't settle what "same subject" means under any statute.
 
 Frequency caps count attempts by subject, so free text would let a respelled subject avoid them. The engine treats an unknown subject, in the request or in past attempts, as invalid facts. In Phase 3, the dial endpoints must validate `subject` with `subjectSchema` and return 400 for anything else. They must not trim, guess or map free text. Adding a subject is a code change.
+
+### A11. Call request evidence (Phase 3)
+
+A `solicitation_basis` of `requested` is also only a label, and an inquiry date is not a request. FED-HOURS and FL-DNC treat a call as requested only when `call_requests` has a record that:
+
+- belongs to the same seller and contact
+- covers this number, or all of the contact's numbers when `phone_number_id` is null
+- has a `requested_at` before `effectiveAt` and no more than 30 days earlier, and a source
+
+| Evidence | Call requested? |
+|---|---|
+| A record that meets every condition | Yes |
+| Otherwise, any record dated at or after `effectiveAt` | Unknown |
+| Only expired records | No |
+| No matching record, basis `requested` or `unknown` | Unknown |
+| No matching record, any other basis | No |
+
+**The 30-day period is a conservative prototype policy, not a legal requirement.** The plan's sources give no period. It is 30 periods of 24 hours, including the last instant. It is the rule setting `unlessRequested: { withinDays: 30 }`, so changing it means publishing a new policy version. The evidence for FED-HOURS and FL-DNC carries a note that says this.
+
+A request never overrides an opt-out. The table is append-only, and the MVP deliberately has no endpoint that adds records: seeded synthetic evidence is enough. T7 and T16 have synthetic request records.
+
+| Statutory version | Request condition | Engine |
+|---|---|---|
+| v1, v2 (retired) | Accepted the label through `excludeBases` | Rejected as malformed. No decision was ever stored under them |
+| v3 (retired) | `unlessRequested: true`, no time limit | Still understood, so v3 decisions can be replayed |
+| v4 (active) | `unlessRequested: { withinDays: 30 }` | Added in engine 0.3.0 |
+
+`tests/unit/fixtures/engine-0.2.0.json` holds T1 to T20 as engine 0.2.0 decided them under statutory v3. The current engine must reproduce them exactly. Never regenerate that file.
+
+### A12. Transactions and idempotency (Phase 3)
+
+This replaces the step order in the transaction section. Authorize, in one read committed transaction with `lock_timeout` 2 seconds:
+
+1. Take an advisory lock on the tenant and idempotency key. The contact lock alone can't stop one key arriving with two different contacts.
+2. Look up the key. The same hash returns the stored decision, and a different one returns 422. Neither needs the contact lock.
+3. Lock the contact row, then load the rep, number, facts and active policies. Any record missing from the tenant gives 404.
+4. Take the next `op_seq` and `processed_at`. If the request has no `effectiveAt`, use `processed_at`.
+5. Evaluate. If allowed, insert the attempt. Insert the decision and the key. Commit.
+
+- **Lock order:** always key, then contact. Opt-outs take only the contact lock, so these operations can't deadlock.
+- **Request hash:** an omitted `effectiveAt` is hashed as null, so a later retry still matches. Ids and times are normalized first.
+- **Failures:** every write rolls back and the key stays unused, so the same request can be sent again. A lock timeout is a 409 with `retryable: true` and `Retry-After: 1`. The limit is per lock, so a request can wait about 4 seconds in total.
+- **Stored decision:** `decisions` also has `message`, `next_check_at` and `problems`, so a retry returns the original answer without evaluating again.
+- **Policy problems:** a missing or invalid policy layer is stored as a `review_required` decision with its `problems`.
+
+- **Policy snapshots:** activated rules can't change, and a new version replaces the old one in a single commit. One query picks the active sets, so a snapshot always holds one complete version per layer. A decision keeps the version that was active when it was made.
+
+### A13. Demo mode and simulated time (Phase 3)
+
+- **Fail closed:** the dial, opt-out and decision endpoints return 403 `demo_mode_required` unless `DEMO_MODE` is exactly `true`. This happens before the `x-demo-rep` header or the database is read. `/api/health` is not affected.
+- **Simulated time:** a decision made with a caller-chosen `effectiveAt` has `simulatedTime: true` in every response. If it passes, its message says it doesn't authorize a call now. `decisions.time_simulated` stores this, and a check constraint requires an unmarked decision to use the server's time. Its reserved attempt still counts toward limits, which can only make later answers stricter.
+
+**Before any public deployment:** demo mode gives anyone who can reach the API full access to the demo data. It needs access protection, such as Vercel deployment protection, and visitor isolation, so visitors can't see or change each other's data. Neither exists yet. `POST /api/demo/sandbox`, the planned isolation, is not implemented. Never set `DEMO_MODE=true` on an unprotected public deployment.
 
 ## Scope and legal basis
 
@@ -224,14 +277,14 @@ Decisions:
 
 ## API contracts
 
-All bodies are validated with Zod. The acting rep comes from an `x-demo-rep` header, which is a demo convenience and not authentication. `effectiveAt` overrides are accepted only when DEMO_MODE=true.
+All bodies are validated with Zod, and unknown fields are rejected. The organization comes from the acting rep and is never accepted from the client. The acting rep comes from an `x-demo-rep` header, which is a demo convenience and not authentication. Every endpoint below returns 403 unless DEMO_MODE=true ([A13](#a13-demo-mode-and-simulated-time-phase-3)), so 403 is not repeated in the table.
 
 | Method and path | Request | Success response | Errors |
 |---|---|---|---|
-| POST /api/dial/preview | contactId, phoneNumberId, subject, callType, productLine, effectiveAt? | 200 outcome, message, nextCheckAt, evidence[]; nothing written | 400, 404 |
-| POST /api/dial/authorize | header Idempotency-Key (required); contactId, phoneNumberId, subject, callType, productLine, effectiveAt? | 200 decisionId, opSeq, outcome, attemptId or null, message, nextCheckAt, effectiveAt, processedAt, evidence[], replayed (true on an idempotent retry) | 400, 404, 409 lock timeout, 422 idempotency_key_reuse |
+| POST /api/dial/preview | contactId, phoneNumberId, subject, callType, productLine, effectiveAt? | 200 authoritative (always false), simulatedTime, outcome, message, nextCheckAt, effectiveAt, evidence[], problems[]; nothing written | 400, 404 |
+| POST /api/dial/authorize | header Idempotency-Key (required); contactId, phoneNumberId, subject, callType, productLine, effectiveAt? | 200 decisionId, opSeq, simulatedTime, outcome, attemptId or null, message, nextCheckAt, effectiveAt, processedAt, evidence[], problems[], replayed (true on an idempotent retry) | 400, 404, 409 lock timeout, 422 idempotency_key_reuse |
 | POST /api/opt-outs | contactId, scope (contact or number), phoneNumberId if scope is number, source | 201 optOutId, opSeq, processedAt; 200 with the existing record if already present | 400, 404, 409 |
-| GET /api/decisions | contactId, limit | 200 decisions ordered by opSeq descending, with evidence | 400 |
+| GET /api/decisions | contactId, limit (1 to 100, default 20) | 200 decisions ordered by opSeq descending, with evidence, repId, phoneNumberId and engineVersion | 400, 404 |
 | POST /api/demo/sandbox | none | 201 a fresh copy of the demo organization for this visitor, set in a cookie | 429 |
 | POST /api/policies/compare (optional) | candidatePolicySetId | 200 total, activeAllowed, candidateAllowed, newlyBlocked[], newlyAllowed[], unchanged | 400, 404 |
 
@@ -240,6 +293,8 @@ All bodies are validated with Zod. The acting rep comes from an `x-demo-rep` hea
 The request hash for idempotency covers contactId, phoneNumberId, rep, subject, callType, productLine and effectiveAt.
 
 Evidence entry shape (see [A8](#a8-coverage) for the coverage entry): { ruleKey, layer, policySetId, policyVersion, applicability, exemption?, check, detail, citation: { label, url }, interpretationNote? }.
+
+Errors have the shape { error: { code, message, retryable, issues? } }. A record in another tenant gives the same 404 as one that doesn't exist.
 
 The outcome enum is allowed | blocked | review_required. Blocked and review are still 200s, because the request succeeded and the answer is “no”.
 

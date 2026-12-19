@@ -1,6 +1,6 @@
 import { runCheck, nextPassingTime } from "./checks";
 import { COVERAGE_KEY, coverageEvidence } from "./coverage";
-import { type Context, exemptions } from "./exemptions";
+import { callRequested, type Context, exemptions } from "./exemptions";
 import { blockedMessage, PROBLEM_MESSAGE, reviewMessage } from "./messages";
 import { isValidZone, toIso, toMillis } from "./time";
 import {
@@ -18,7 +18,7 @@ import {
   ruleSchema,
 } from "./types";
 
-export const ENGINE_VERSION = "0.1.0";
+export const ENGINE_VERSION = "0.3.0";
 
 const LAYERS: Layer[] = ["mandatory", "statutory", "agency"];
 
@@ -204,8 +204,8 @@ function applicabilityOf(rule: Rule, context: Context): RuleApplicability {
       exemption: null,
     };
   }
-  const { states, excludeBases, exemptions: names } = rule.applicability;
-  const { state, solicitationBasis } = context.facts.contact;
+  const { states, unlessRequested, exemptions: names } = rule.applicability;
+  const { state } = context.facts.contact;
   // callTypes needs no test here: facts are limited to the one supported type.
   if (states !== "*" && !states.includes(state)) {
     return {
@@ -216,20 +216,19 @@ function applicabilityOf(rule: Rule, context: Context): RuleApplicability {
   }
 
   let uncertain: RuleApplicability | null = null;
-  if (excludeBases?.includes("requested")) {
-    if (solicitationBasis === "requested") {
-      return {
-        applicability: "not_applicable",
-        applicabilityDetail: "The contact requested the call",
+  if (unlessRequested) {
+    const { answer, detail } = callRequested(
+      context,
+      unlessRequested === true ? null : unlessRequested.withinDays,
+    );
+    if (answer !== "no") {
+      const requested: RuleApplicability = {
+        applicability: answer === "yes" ? "not_applicable" : "unknown",
+        applicabilityDetail: detail,
         exemption: "requested",
       };
-    }
-    if (solicitationBasis === "unknown") {
-      uncertain = {
-        applicability: "unknown",
-        applicabilityDetail: "It is not known whether the call was requested",
-        exemption: "requested",
-      };
+      if (answer === "yes") return requested;
+      uncertain = requested;
     }
   }
   for (const name of names ?? []) {

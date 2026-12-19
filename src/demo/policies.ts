@@ -40,6 +40,10 @@ const okCitation = {
   citationUrl: OK_775C_4,
 };
 
+// A prototype setting. To change it, publish a new statutory version.
+const REQUEST_VALID_DAYS = 30;
+const requestNote = `A recorded call request counts for ${REQUEST_VALID_DAYS} days. This is a conservative prototype policy, not a legal requirement`;
+
 export const statutoryRules: PolicyRuleSeed[] = [
   {
     ruleKey: "FED-HOURS",
@@ -48,9 +52,10 @@ export const statutoryRules: PolicyRuleSeed[] = [
     applicability: {
       states: "*",
       callTypes: SOLICITATION,
-      excludeBases: ["requested"],
+      unlessRequested: { withinDays: REQUEST_VALID_DAYS },
       exemptions: ["federal_established_business_relationship"],
     },
+    interpretationNote: requestNote,
     citationLabel: "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
     citationUrl: CFR_64_1200,
   },
@@ -75,9 +80,10 @@ export const statutoryRules: PolicyRuleSeed[] = [
     applicability: {
       states: ["FL"],
       callTypes: SOLICITATION,
-      excludeBases: ["requested"],
+      unlessRequested: { withinDays: REQUEST_VALID_DAYS },
       exemptions: ["florida_prior_or_existing_business_relationship"],
     },
+    interpretationNote: requestNote,
     citationLabel: "Fla. Stat. § 501.059(4), (1)(k)",
     citationUrl: `${FL_STATUTES}/501.059`,
   },

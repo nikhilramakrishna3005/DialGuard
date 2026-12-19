@@ -1,0 +1,2 @@
+ALTER TABLE "decisions" ADD COLUMN "time_simulated" boolean NOT NULL;--> statement-breakpoint
+ALTER TABLE "decisions" ADD CONSTRAINT "decisions_time_simulated_check" CHECK ("decisions"."time_simulated" or "decisions"."effective_at" = "decisions"."processed_at");

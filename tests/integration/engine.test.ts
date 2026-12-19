@@ -38,7 +38,7 @@ it("gives the planned outcome for T1 to T20 with policies read from Postgres", (
     expect(policies.sets.map((s) => `${s.layer} v${s.version}`).sort()).toEqual([
       "agency v2",
       "mandatory v1",
-      "statutory v2",
+      "statutory v4",
     ]);
     for (const scenario of scenarios) {
       const result = evaluate(factsFor(scenario, AGENCY_A_ID), policies, scenario.effectiveAt);

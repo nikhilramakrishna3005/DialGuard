@@ -48,7 +48,7 @@ export function reviewMessage(evidence: Evidence): string {
     case "insurance_license_in_scope":
       return "Check needed: the rep's license for this call can't be confirmed.";
     case "requested":
-      return "Check needed: it is not known whether this contact asked for the call.";
+      return "Check needed: there is no confirmed record that this contact asked for a call.";
     default:
       return "Check needed: the business relationship with this contact can't be confirmed.";
   }

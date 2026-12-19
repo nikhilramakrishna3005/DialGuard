@@ -1,5 +1,5 @@
 export { ENGINE_VERSION, evaluate } from "./evaluate";
-export { subjectSchema } from "./types";
+export { instantSchema, subjectSchema } from "./types";
 export type {
   Applicability,
   Evaluation,

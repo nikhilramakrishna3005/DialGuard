@@ -1,0 +1,5725 @@
+{
+ "policySnapshot": {
+  "sets": [
+   {
+    "id": "mandatory",
+    "orgId": null,
+    "layer": "mandatory",
+    "version": 1,
+    "rules": [
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "kind": "opt_out",
+      "params": {},
+      "applicability": {
+       "states": "*"
+      },
+      "citationLabel": "Agency policy; Florida basis § 501.059(5)",
+      "citationUrl": "https://www.flsenate.gov/Laws/Statutes/2026/501.059",
+      "ruleGroup": null,
+      "interpretationNote": null
+     }
+    ]
+   },
+   {
+    "id": "statutory",
+    "orgId": null,
+    "layer": "statutory",
+    "version": 3,
+    "rules": [
+     {
+      "ruleKey": "FED-HOURS",
+      "kind": "calling_window",
+      "params": {
+       "start": "08:00",
+       "end": "21:00"
+      },
+      "applicability": {
+       "states": "*",
+       "callTypes": [
+        "commercial_solicitation"
+       ],
+       "unlessRequested": true,
+       "exemptions": [
+        "federal_established_business_relationship"
+       ]
+      },
+      "citationLabel": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+      "citationUrl": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200",
+      "ruleGroup": null,
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "kind": "calling_window",
+      "params": {
+       "start": "08:00",
+       "end": "20:00"
+      },
+      "applicability": {
+       "states": [
+        "OK"
+       ],
+       "callTypes": [
+        "commercial_solicitation"
+       ],
+       "exemptions": [
+        "insurance_license_in_scope",
+        "oklahoma_existing_business_relationship"
+       ]
+      },
+      "citationLabel": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+      "citationUrl": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4",
+      "ruleGroup": null,
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "kind": "frequency_cap",
+      "params": {
+       "max": 3,
+       "windowHours": 24,
+       "sameSubject": true
+      },
+      "applicability": {
+       "states": [
+        "OK"
+       ],
+       "callTypes": [
+        "commercial_solicitation"
+       ],
+       "exemptions": [
+        "insurance_license_in_scope",
+        "oklahoma_existing_business_relationship"
+       ]
+      },
+      "citationLabel": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+      "citationUrl": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4",
+      "ruleGroup": null,
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "kind": "state_dnc",
+      "params": {},
+      "applicability": {
+       "states": [
+        "FL"
+       ],
+       "callTypes": [
+        "commercial_solicitation"
+       ],
+       "unlessRequested": true,
+       "exemptions": [
+        "florida_prior_or_existing_business_relationship"
+       ]
+      },
+      "citationLabel": "Fla. Stat. § 501.059(4), (1)(k)",
+      "citationUrl": "https://www.flsenate.gov/Laws/Statutes/2026/501.059",
+      "ruleGroup": null,
+      "interpretationNote": null
+     }
+    ]
+   },
+   {
+    "id": "agency",
+    "orgId": "org-a",
+    "layer": "agency",
+    "version": 2,
+    "rules": [
+     {
+      "ruleKey": "AG-WINDOW",
+      "kind": "calling_window",
+      "params": {
+       "start": "08:00",
+       "end": "21:00"
+      },
+      "applicability": {
+       "states": "*"
+      },
+      "citationLabel": "Agency choice",
+      "citationUrl": null,
+      "ruleGroup": null,
+      "interpretationNote": null
+     },
+     {
+      "ruleGroup": "FL-CONSERVATIVE",
+      "applicability": {
+       "states": [
+        "FL"
+       ],
+       "callTypes": [
+        "commercial_solicitation"
+       ]
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review",
+      "citationLabel": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+      "citationUrl": "https://www.flsenate.gov/Laws/Statutes/2026/501.616",
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "kind": "calling_window",
+      "params": {
+       "start": "08:00",
+       "end": "20:00"
+      }
+     },
+     {
+      "ruleGroup": "FL-CONSERVATIVE",
+      "applicability": {
+       "states": [
+        "FL"
+       ],
+       "callTypes": [
+        "commercial_solicitation"
+       ]
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review",
+      "citationLabel": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+      "citationUrl": "https://www.flsenate.gov/Laws/Statutes/2026/501.616",
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "kind": "frequency_cap",
+      "params": {
+       "max": 3,
+       "windowHours": 24,
+       "sameSubject": true
+      }
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "kind": "daily_cap",
+      "params": {
+       "max": 2
+      },
+      "applicability": {
+       "states": "*"
+      },
+      "citationLabel": "Agency choice",
+      "citationUrl": null,
+      "ruleGroup": null,
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "kind": "day_restriction",
+      "params": {
+       "weekdays": [
+        7
+       ]
+      },
+      "applicability": {
+       "states": "*"
+      },
+      "citationLabel": "Agency choice",
+      "citationUrl": null,
+      "ruleGroup": null,
+      "interpretationNote": null
+     }
+    ]
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "id": "T1",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ana",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "OK",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "FL",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "okCold",
+     "orgId": "org-a",
+     "state": "OK",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/Chicago"
+     ],
+     "onStateDnc": null
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T20:30:00-06:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected OK state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:30:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "unknown",
+      "detail": "State list status is not known",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "exempt",
+      "applicabilityDetail": "Active OK license covers life",
+      "exemption": "insurance_license_in_scope",
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "exempt",
+      "applicabilityDetail": "Active OK license covers life",
+      "exemption": "insurance_license_in_scope",
+      "check": "fail",
+      "detail": "20:30:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:30:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "fail",
+      "detail": "20:30:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "allowed",
+    "message": "Ready to dial: every check passed.",
+    "nextCheckAt": null
+   }
+  },
+  {
+   "id": "T2",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ben",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "okCold",
+     "orgId": "org-a",
+     "state": "OK",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/Chicago"
+     ],
+     "onStateDnc": null
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T20:30:00-06:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected OK state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:30:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "unknown",
+      "detail": "State list status is not known",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "unknown",
+      "applicabilityDetail": "The only active license covering life is from another state",
+      "exemption": "insurance_license_in_scope",
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "pass",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "unknown",
+      "applicabilityDetail": "The only active license covering life is from another state",
+      "exemption": "insurance_license_in_scope",
+      "check": "fail",
+      "detail": "20:30:00 in America/Chicago, window 08:00–20:00",
+      "result": "review",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:30:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "fail",
+      "detail": "20:30:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "review_required",
+    "message": "Check needed: the rep's license for this call can't be confirmed.",
+    "nextCheckAt": "2026-12-17T14:00:00.000Z"
+   }
+  },
+  {
+   "id": "T3",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "cara",
+     "licensesKnown": false,
+     "licenses": []
+    },
+    "contact": {
+     "id": "okCold",
+     "orgId": "org-a",
+     "state": "OK",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/Chicago"
+     ],
+     "onStateDnc": null
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T14:00:00-06:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected OK state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "14:00:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "unknown",
+      "detail": "State list status is not known",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "unknown",
+      "applicabilityDetail": "The rep's licenses are not known",
+      "exemption": "insurance_license_in_scope",
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "pass",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "unknown",
+      "applicabilityDetail": "The rep's licenses are not known",
+      "exemption": "insurance_license_in_scope",
+      "check": "pass",
+      "detail": "14:00:00 in America/Chicago, window 08:00–20:00",
+      "result": "pass",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "14:00:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "pass",
+      "detail": "14:00:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "allowed",
+    "message": "Ready to dial: every check passed.",
+    "nextCheckAt": null
+   }
+  },
+  {
+   "id": "T4",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "dev",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "OK",
+       "lines": [
+        "health"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "okCold",
+     "orgId": "org-a",
+     "state": "OK",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/Chicago"
+     ],
+     "onStateDnc": null
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T20:30:00-06:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected OK state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:30:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "unknown",
+      "detail": "State list status is not known",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "pass",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "fail",
+      "detail": "20:30:00 in America/Chicago, window 08:00–20:00",
+      "result": "blocked",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:30:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "fail",
+      "detail": "20:30:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "blocked",
+    "message": "Do not dial: it is 8:30 PM for this contact, outside calling hours.",
+    "nextCheckAt": "2026-12-17T14:00:00.000Z"
+   }
+  },
+  {
+   "id": "T5",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "cara",
+     "licensesKnown": false,
+     "licenses": []
+    },
+    "contact": {
+     "id": "okCustomer",
+     "orgId": "org-a",
+     "state": "OK",
+     "solicitationBasis": "existing_relationship",
+     "lastPurchaseAt": "2026-06-10T15:00:00-05:00",
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/Chicago"
+     ],
+     "onStateDnc": null
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T20:30:00-06:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected OK state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "exempt",
+      "applicabilityDetail": "A purchase is recorded within the previous 18 months",
+      "exemption": "federal_established_business_relationship",
+      "check": "pass",
+      "detail": "20:30:00 in America/Chicago, window 08:00–21:00",
+      "result": "ignored",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "unknown",
+      "detail": "State list status is not known",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "exempt",
+      "applicabilityDetail": "A past purchase from this seller is recorded",
+      "exemption": "oklahoma_existing_business_relationship",
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "exempt",
+      "applicabilityDetail": "A past purchase from this seller is recorded",
+      "exemption": "oklahoma_existing_business_relationship",
+      "check": "fail",
+      "detail": "20:30:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:30:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "fail",
+      "detail": "20:30:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "allowed",
+    "message": "Ready to dial: every check passed.",
+    "nextCheckAt": null
+   }
+  },
+  {
+   "id": "T6",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ana",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "OK",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "FL",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "okCold",
+     "orgId": "org-a",
+     "state": "OK",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/Chicago"
+     ],
+     "onStateDnc": null
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T21:30:00-06:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected OK state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "fail",
+      "detail": "21:30:00 in America/Chicago, window 08:00–21:00",
+      "result": "blocked",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "unknown",
+      "detail": "State list status is not known",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "exempt",
+      "applicabilityDetail": "Active OK license covers life",
+      "exemption": "insurance_license_in_scope",
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "exempt",
+      "applicabilityDetail": "Active OK license covers life",
+      "exemption": "insurance_license_in_scope",
+      "check": "fail",
+      "detail": "21:30:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "fail",
+      "detail": "21:30:00 in America/Chicago, window 08:00–21:00",
+      "result": "blocked",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "fail",
+      "detail": "21:30:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "blocked",
+    "message": "Do not dial: it is 9:30 PM for this contact, outside calling hours.",
+    "nextCheckAt": "2026-12-17T14:00:00.000Z"
+   }
+  },
+  {
+   "id": "T7",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ana",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "OK",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "FL",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "okRequested",
+     "orgId": "org-a",
+     "state": "OK",
+     "solicitationBasis": "requested",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": "2026-12-14T11:00:00-06:00",
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/Chicago"
+     ],
+     "onStateDnc": null
+    },
+    "callRequests": [
+     {
+      "orgId": "org-a",
+      "contactId": "okRequested",
+      "phoneNumberId": null,
+      "requestedAt": "2026-12-14T11:00:00-06:00",
+      "source": "web_form"
+     }
+    ],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T21:30:00-06:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected OK state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "The contact requested a call on any number (source: web_form, 2026-12-14T17:00:00.000Z)",
+      "exemption": "requested",
+      "check": "fail",
+      "detail": "21:30:00 in America/Chicago, window 08:00–21:00",
+      "result": "ignored",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "unknown",
+      "detail": "State list status is not known",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "exempt",
+      "applicabilityDetail": "Active OK license covers life",
+      "exemption": "insurance_license_in_scope",
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "exempt",
+      "applicabilityDetail": "Active OK license covers life",
+      "exemption": "insurance_license_in_scope",
+      "check": "fail",
+      "detail": "21:30:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "fail",
+      "detail": "21:30:00 in America/Chicago, window 08:00–21:00",
+      "result": "blocked",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in OK",
+      "exemption": null,
+      "check": "fail",
+      "detail": "21:30:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "blocked",
+    "message": "Do not dial: it is 9:30 PM for this contact, outside calling hours.",
+    "nextCheckAt": "2026-12-17T14:00:00.000Z"
+   }
+  },
+  {
+   "id": "T8",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ana",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "OK",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "FL",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "flCold",
+     "orgId": "org-a",
+     "state": "FL",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/New_York"
+     ],
+     "onStateDnc": false
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T20:30:00-05:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected FL state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:30:00 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "The number is not on the state list",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "fail",
+      "detail": "20:30:00 in America/New_York, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:30:00 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "fail",
+      "detail": "20:30:00 in America/New_York, window 08:00–20:00",
+      "result": "blocked",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "blocked",
+    "message": "Do not dial: it is 8:30 PM for this contact, outside calling hours.",
+    "nextCheckAt": "2026-12-17T13:00:00.000Z"
+   }
+  },
+  {
+   "id": "T9",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ana",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "OK",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "FL",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "flCold",
+     "orgId": "org-a",
+     "state": "FL",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/New_York"
+     ],
+     "onStateDnc": false
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T20:00:00-05:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected FL state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:00:00 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "The number is not on the state list",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:00:00 in America/New_York, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:00:00 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:00:00 in America/New_York, window 08:00–20:00",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "allowed",
+    "message": "Ready to dial: every check passed.",
+    "nextCheckAt": null
+   }
+  },
+  {
+   "id": "T10",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ana",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "OK",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "FL",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "flCold",
+     "orgId": "org-a",
+     "state": "FL",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/New_York"
+     ],
+     "onStateDnc": false
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T20:00:01-05:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected FL state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:00:01 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "The number is not on the state list",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "fail",
+      "detail": "20:00:01 in America/New_York, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:00:01 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "fail",
+      "detail": "20:00:01 in America/New_York, window 08:00–20:00",
+      "result": "blocked",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "blocked",
+    "message": "Do not dial: it is 8:00 PM for this contact, outside calling hours.",
+    "nextCheckAt": "2026-12-17T13:00:00.000Z"
+   }
+  },
+  {
+   "id": "T11",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ana",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "OK",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "FL",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "flFrequent",
+     "orgId": "org-a",
+     "state": "FL",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/New_York"
+     ],
+     "onStateDnc": false
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": [
+     {
+      "phoneNumberId": "phone-0",
+      "subject": "final_expense",
+      "effectiveAt": "2026-12-15T14:00:00-05:00"
+     },
+     {
+      "phoneNumberId": "phone-1",
+      "subject": "final_expense",
+      "effectiveAt": "2026-12-15T17:00:00-05:00"
+     },
+     {
+      "phoneNumberId": "phone-0",
+      "subject": "final_expense",
+      "effectiveAt": "2026-12-16T09:00:00-05:00"
+     }
+    ]
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T10:00:00-05:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected FL state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "The number is not on the state list",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "fail",
+      "detail": "3 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "1 of 2 attempts used today in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "fail",
+      "detail": "3 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "blocked",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–20:00",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "blocked",
+    "message": "Do not dial: this contact has reached the limit for recent calls.",
+    "nextCheckAt": "2026-12-16T19:00:00.001Z"
+   }
+  },
+  {
+   "id": "T12",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "mortgage_protection",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ana",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "OK",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "FL",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "flFrequent",
+     "orgId": "org-a",
+     "state": "FL",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/New_York"
+     ],
+     "onStateDnc": false
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": [
+     {
+      "phoneNumberId": "phone-0",
+      "subject": "final_expense",
+      "effectiveAt": "2026-12-15T14:00:00-05:00"
+     },
+     {
+      "phoneNumberId": "phone-1",
+      "subject": "final_expense",
+      "effectiveAt": "2026-12-15T17:00:00-05:00"
+     },
+     {
+      "phoneNumberId": "phone-0",
+      "subject": "final_expense",
+      "effectiveAt": "2026-12-16T09:00:00-05:00"
+     }
+    ]
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T10:00:00-05:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected FL state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "The number is not on the state list",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "1 of 2 attempts used today in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–20:00",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "allowed",
+    "message": "Ready to dial: every check passed.",
+    "nextCheckAt": null
+   }
+  },
+  {
+   "id": "T13",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ben",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "txOptedOut",
+     "orgId": "org-a",
+     "state": "TX",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/Chicago"
+     ],
+     "onStateDnc": null
+    },
+    "callRequests": [],
+    "optOuts": [
+     {
+      "scope": "contact"
+     }
+    ],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T10:00:00-06:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Limited coverage: only federal and agency rules were checked. TX state law was not evaluated",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "fail",
+      "detail": "The contact opted out on all numbers",
+      "result": "blocked",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in TX",
+      "exemption": null,
+      "check": "unknown",
+      "detail": "State list status is not known",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "blocked",
+    "message": "Do not dial: this contact asked not to be called.",
+    "nextCheckAt": null
+   }
+  },
+  {
+   "id": "T14",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ben",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "txNumberOptedOut",
+     "orgId": "org-a",
+     "state": "TX",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/Chicago"
+     ],
+     "onStateDnc": null
+    },
+    "callRequests": [],
+    "optOuts": [
+     {
+      "scope": "number",
+      "phoneNumberId": "phone-1"
+     }
+    ],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T10:00:00-06:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Limited coverage: only federal and agency rules were checked. TX state law was not evaluated",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in TX",
+      "exemption": null,
+      "check": "unknown",
+      "detail": "State list status is not known",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "allowed",
+    "message": "Ready to dial: every check passed.",
+    "nextCheckAt": null
+   }
+  },
+  {
+   "id": "T15",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ana",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "OK",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "FL",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "flDncUnknown",
+     "orgId": "org-a",
+     "state": "FL",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/New_York"
+     ],
+     "onStateDnc": null
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T10:00:00-05:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected FL state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "unknown",
+      "detail": "State list status is not known",
+      "result": "review",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–20:00",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "review_required",
+    "message": "Check needed: this number's state do-not-call status is not known.",
+    "nextCheckAt": null
+   }
+  },
+  {
+   "id": "T16",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ana",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "OK",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "FL",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "flRequestedOnDnc",
+     "orgId": "org-a",
+     "state": "FL",
+     "solicitationBasis": "requested",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": "2026-12-14T13:00:00-05:00",
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/New_York"
+     ],
+     "onStateDnc": true
+    },
+    "callRequests": [
+     {
+      "orgId": "org-a",
+      "contactId": "flRequestedOnDnc",
+      "phoneNumberId": "phone-0",
+      "requestedAt": "2026-12-14T13:00:00-05:00",
+      "source": "web_form"
+     }
+    ],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T10:00:00-05:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected FL state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "The contact requested a call on this number (source: web_form, 2026-12-14T18:00:00.000Z)",
+      "exemption": "requested",
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–21:00",
+      "result": "ignored",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "The contact requested a call on this number (source: web_form, 2026-12-14T18:00:00.000Z)",
+      "exemption": "requested",
+      "check": "fail",
+      "detail": "The number is on the state list",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–20:00",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "allowed",
+    "message": "Ready to dial: every check passed.",
+    "nextCheckAt": null
+   }
+  },
+  {
+   "id": "T17",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ana",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "OK",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "FL",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "flTwoZones",
+     "orgId": "org-a",
+     "state": "FL",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/New_York",
+      "America/Chicago"
+     ],
+     "onStateDnc": false
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T20:30:00-05:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected FL state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:30:00 in America/New_York, window 08:00–21:00; 19:30:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "The number is not on the state list",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "unknown",
+      "detail": "20:30:00 in America/New_York, window 08:00–20:00; 19:30:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/New_York; 0 of 2 attempts used today in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/New_York; Wednesday in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "20:30:00 in America/New_York, window 08:00–21:00; 19:30:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "unknown",
+      "detail": "20:30:00 in America/New_York, window 08:00–20:00; 19:30:00 in America/Chicago, window 08:00–20:00",
+      "result": "review",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "review_required",
+    "message": "Check needed: the contact's timezone is uncertain, and it affects this call.",
+    "nextCheckAt": "2026-12-17T14:00:00.000Z"
+   }
+  },
+  {
+   "id": "T18",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ana",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "OK",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "FL",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      },
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "flBasisUnknown",
+     "orgId": "org-a",
+     "state": "FL",
+     "solicitationBasis": "unknown",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/New_York"
+     ],
+     "onStateDnc": null
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T10:00:00-05:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Selected FL state rules are modeled",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "unknown",
+      "applicabilityDetail": "It is not known whether the call was requested",
+      "exemption": "requested",
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "unknown",
+      "applicabilityDetail": "It is not known whether the call was requested",
+      "exemption": "requested",
+      "check": "unknown",
+      "detail": "State list status is not known",
+      "result": "review",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in FL",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/New_York",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/New_York, window 08:00–20:00",
+      "result": "pass",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "review_required",
+    "message": "Check needed: this number's state do-not-call status is not known.",
+    "nextCheckAt": null
+   }
+  },
+  {
+   "id": "T19",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ben",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "txCold",
+     "orgId": "org-a",
+     "state": "TX",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/Chicago"
+     ],
+     "onStateDnc": null
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": []
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-20T10:00:00-06:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Limited coverage: only federal and agency rules were checked. TX state law was not evaluated",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in TX",
+      "exemption": null,
+      "check": "unknown",
+      "detail": "State list status is not known",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 2 attempts used today in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "fail",
+      "detail": "Sunday in America/Chicago",
+      "result": "blocked",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "0 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "blocked",
+    "message": "Do not dial: calls are not made on Sundays.",
+    "nextCheckAt": "2026-12-21T14:00:00.000Z"
+   }
+  },
+  {
+   "id": "T20",
+   "facts": {
+    "orgId": "org-a",
+    "request": {
+     "subject": "final_expense",
+     "callType": "commercial_solicitation",
+     "productLine": "life"
+    },
+    "rep": {
+     "id": "ben",
+     "licensesKnown": true,
+     "licenses": [
+      {
+       "state": "TX",
+       "lines": [
+        "life"
+       ],
+       "status": "active",
+       "expiresOn": "2028-12-31"
+      }
+     ]
+    },
+    "contact": {
+     "id": "txCalledTwice",
+     "orgId": "org-a",
+     "state": "TX",
+     "solicitationBasis": "cold",
+     "lastPurchaseAt": null,
+     "lastInquiryAt": null,
+     "relationshipTerminatedAt": null
+    },
+    "phone": {
+     "id": "phone-0",
+     "tzCandidates": [
+      "America/Chicago"
+     ],
+     "onStateDnc": null
+    },
+    "callRequests": [],
+    "optOuts": [],
+    "attempts": [
+     {
+      "phoneNumberId": "phone-0",
+      "subject": "final_expense",
+      "effectiveAt": "2026-12-16T08:30:00-06:00"
+     },
+     {
+      "phoneNumberId": "phone-0",
+      "subject": "final_expense",
+      "effectiveAt": "2026-12-16T09:15:00-06:00"
+     }
+    ]
+   },
+   "evaluation": {
+    "engineVersion": "0.2.0",
+    "effectiveAt": "2026-12-16T10:00:00-06:00",
+    "evidence": [
+     {
+      "ruleKey": "COVERAGE",
+      "ruleGroup": null,
+      "kind": "coverage",
+      "layer": null,
+      "policySetId": null,
+      "policyVersion": null,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies to every call",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Limited coverage: only federal and agency rules were checked. TX state law was not evaluated",
+      "result": "pass",
+      "citation": {
+       "label": "Prototype coverage",
+       "url": null
+      },
+      "interpretationNote": "Illustrative rules only. Not complete coverage of federal or state law"
+     },
+     {
+      "ruleKey": "OPTOUT-SELLER",
+      "ruleGroup": null,
+      "kind": "opt_out",
+      "layer": "mandatory",
+      "policySetId": "mandatory",
+      "policyVersion": 1,
+      "applicability": "applies",
+      "applicabilityDetail": "Always applies; no exemption can remove it",
+      "exemption": null,
+      "check": "pass",
+      "detail": "No opt-out covers this number",
+      "result": "pass",
+      "citation": {
+       "label": "Agency policy; Florida basis § 501.059(5)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FED-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "applies",
+      "applicabilityDetail": "No exemption applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
+       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-DNC",
+      "ruleGroup": null,
+      "kind": "state_dnc",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in TX",
+      "exemption": null,
+      "check": "unknown",
+      "detail": "State list status is not known",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.059(4), (1)(k)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.059"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-FREQ",
+      "ruleGroup": null,
+      "kind": "frequency_cap",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "2 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "OK-HOURS",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "statutory",
+      "policySetId": "statutory",
+      "policyVersion": 3,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers OK; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
+       "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4"
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-DAILY",
+      "ruleGroup": null,
+      "kind": "daily_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "fail",
+      "detail": "2 of 2 attempts used today in America/Chicago",
+      "result": "blocked",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-SUNDAY",
+      "ruleGroup": null,
+      "kind": "day_restriction",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "Wednesday in America/Chicago",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "AG-WINDOW",
+      "ruleGroup": null,
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "applies",
+      "applicabilityDetail": "Applies",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–21:00",
+      "result": "pass",
+      "citation": {
+       "label": "Agency choice",
+       "url": null
+      },
+      "interpretationNote": null
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-FREQ",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "frequency_cap",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "2 of 3 same-subject attempts used in 24 hours, across all numbers",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     },
+     {
+      "ruleKey": "FL-CONSERVATIVE-HOURS",
+      "ruleGroup": "FL-CONSERVATIVE",
+      "kind": "calling_window",
+      "layer": "agency",
+      "policySetId": "agency",
+      "policyVersion": 2,
+      "applicability": "not_applicable",
+      "applicabilityDetail": "Covers FL; the contact is in TX",
+      "exemption": null,
+      "check": "pass",
+      "detail": "10:00:00 in America/Chicago, window 08:00–20:00",
+      "result": "ignored",
+      "citation": {
+       "label": "Fla. Stat. § 501.616(6), § 501.604, § 501.603(2), (11)",
+       "url": "https://www.flsenate.gov/Laws/Statutes/2026/501.616"
+      },
+      "interpretationNote": "Illustrative conservative reading; requires counsel review"
+     }
+    ],
+    "problems": [],
+    "outcome": "blocked",
+    "message": "Do not dial: this contact has reached today's call limit.",
+    "nextCheckAt": "2026-12-17T14:00:00.000Z"
+   }
+  }
+ ]
+}

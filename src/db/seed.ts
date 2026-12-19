@@ -140,9 +140,30 @@ async function seedContact(
     })
     .onConflictDoNothing()
     .returning();
+  // Separate from the history below, so databases seeded before call requests
+  // existed get them too.
+  const addCallRequests = async () => {
+    const requests = contact.callRequests ?? [];
+    if (requests.length === 0) return;
+    await db
+      .insert(schema.callRequests)
+      .values(
+        requests.map((request, index) => ({
+          id: seedId(orgId, "call-request", key, `${index}`),
+          orgId,
+          contactId,
+          phoneNumberId:
+            request.phone === undefined ? null : phoneId(request.phone),
+          requestedAt: new Date(request.at),
+          source: request.source,
+        })),
+      )
+      .onConflictDoNothing();
+  };
+
   // The contact and its history are written together. If the contact exists,
   // leave it alone: op_seq may have moved on since it was seeded.
-  if (!created) return;
+  if (!created) return addCallRequests();
 
   await db.insert(schema.phoneNumbers).values(
     contact.phones.map((phone, index) => ({
@@ -154,6 +175,7 @@ async function seedContact(
       onStateDnc: phone.onStateDnc,
     })),
   );
+  await addCallRequests();
 
   if (attempts.length > 0) {
     await db.insert(schema.callAttempts).values(
@@ -242,12 +264,14 @@ async function seedGlobalPolicies(db: Executor) {
       version: 1,
       rules: mandatoryRules,
     });
-    // v1 exempted contacts on a relationship label alone. v2 needs evidence.
-    // Databases seeded before v2 keep v1 as a retired version.
+    // v1 exempted contacts on a relationship label alone, and v2 on a
+    // "requested" label. v3 needs evidence for both. v4 stops counting a call
+    // request after 30 days. Databases seeded earlier keep the old versions as
+    // retired.
     await seedPolicySet(tx, {
       orgId: null,
       layer: "statutory",
-      version: 2,
+      version: 4,
       rules: statutoryRules,
     });
   });
