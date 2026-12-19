@@ -224,7 +224,7 @@ async function seedContact(
   }
 }
 
-/** Seeds the full demo agency. Reused for per-visitor sandbox organizations. */
+/** Seeds the full demo agency. Also used for each visitor's workspace. */
 export async function seedOrg(db: Executor, orgId: string, name = "Agency A") {
   await db.transaction(async (tx) => {
     await tx
@@ -277,8 +277,8 @@ async function seedGlobalPolicies(db: Executor) {
   });
 }
 
-async function seedAgencyB(db: Executor) {
-  const orgId = AGENCY_B_ID;
+/** Seeds the second, separate agency. Also used for each visitor's workspace. */
+export async function seedAgencyB(db: Executor, orgId: string) {
   await db.transaction(async (tx) => {
     await tx
       .insert(schema.organizations)
@@ -300,5 +300,5 @@ async function seedAgencyB(db: Executor) {
 export async function seedDemo(db: Executor) {
   await seedGlobalPolicies(db);
   await seedOrg(db, AGENCY_A_ID);
-  await seedAgencyB(db);
+  await seedAgencyB(db, AGENCY_B_ID);
 }

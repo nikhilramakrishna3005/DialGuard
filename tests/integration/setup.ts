@@ -11,3 +11,7 @@ if (testUrl === process.env.DATABASE_URL) {
 
 // Code under test that calls getDb() gets the test database.
 process.env.DATABASE_URL = testUrl;
+
+// Made-up values. Tests never use the ones in .env.local.
+process.env.DEMO_ACCESS_CODE = "integration-access-code";
+process.env.DEMO_SESSION_SECRET = "integration-session-secret-0123456789";

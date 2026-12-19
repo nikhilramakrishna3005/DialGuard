@@ -1,32 +1,54 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, gt, sql } from "drizzle-orm";
 
 import {
   callAttempts,
   callRequests,
   contacts,
   decisions,
+  demoWorkspaces,
   optOuts,
   phoneNumbers,
   repLicenses,
   reps,
 } from "@/db/schema";
-import { AGENCY_A_ID, type Executor } from "@/db/seed";
-import { notFound } from "./errors";
+import type { Executor } from "@/db/seed";
+import { notFound, sessionRequired } from "./errors";
 import type { Actor } from "./facts";
 
 // Read-only views for the product UI. Nothing here decides anything.
 
-/** The reps a demo visitor can act as. Only the seeded agency is listed. */
-export async function listDemoReps(db: Executor) {
+/**
+ * The reps a visitor can act as, all from their own workspace. The second
+ * agency is listed apart: the screens don't use it, but API calls can, to show
+ * that agencies stay separate.
+ */
+export async function listDemoReps(db: Executor, workspaceId: string) {
+  const [workspace] = await db
+    .select()
+    .from(demoWorkspaces)
+    .where(
+      and(
+        eq(demoWorkspaces.id, workspaceId),
+        gt(demoWorkspaces.expiresAt, sql`now()`),
+      ),
+    );
+  if (!workspace) throw sessionRequired();
+  return {
+    reps: await listReps(db, workspace.agencyAId),
+    otherAgencyReps: await listReps(db, workspace.agencyBId),
+  };
+}
+
+async function listReps(db: Executor, orgId: string) {
   const rows = await db
     .select()
     .from(reps)
-    .where(eq(reps.orgId, AGENCY_A_ID))
+    .where(eq(reps.orgId, orgId))
     .orderBy(asc(reps.name));
   const licenses = await db
     .select()
     .from(repLicenses)
-    .where(eq(repLicenses.orgId, AGENCY_A_ID))
+    .where(eq(repLicenses.orgId, orgId))
     .orderBy(asc(repLicenses.state));
   return rows.map(({ id, name, licensesKnown }) => ({
     id,
@@ -42,7 +64,7 @@ export async function listDemoReps(db: Executor) {
       })),
   }));
 }
-export type DemoRep = Awaited<ReturnType<typeof listDemoReps>>[number];
+export type DemoRep = Awaited<ReturnType<typeof listReps>>[number];
 
 /** Every prospect in the rep's organization, by name. */
 export async function listContacts(db: Executor, { orgId }: Actor) {

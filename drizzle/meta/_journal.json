@@ -43,6 +43,13 @@
       "when": 1797710451837,
       "tag": "0005_simulated_time",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797715148129,
+      "tag": "0006_demo_workspaces",
+      "breakpoints": true
     }
   ]
 }

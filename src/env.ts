@@ -28,3 +28,24 @@ export function isDemoMode(
 ): boolean {
   return env.DEMO_MODE === "true";
 }
+
+// A long code is the real defense against guessing. Attempt limits only slow it.
+const demoAccessSchema = z
+  .object({
+    accessCode: z.string().min(12).max(200),
+    secret: z.string().min(32),
+  })
+  .refine(({ accessCode, secret }) => accessCode !== secret);
+export type DemoAccess = z.output<typeof demoAccessSchema>;
+
+/** Null when anything is missing or too short. Callers must then refuse. */
+export function readDemoAccess(
+  env: Record<string, string | undefined> = process.env,
+): DemoAccess | null {
+  if (!isDemoMode(env)) return null;
+  const access = demoAccessSchema.safeParse({
+    accessCode: env.DEMO_ACCESS_CODE,
+    secret: env.DEMO_SESSION_SECRET,
+  });
+  return access.success ? access.data : null;
+}

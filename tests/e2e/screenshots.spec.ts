@@ -2,19 +2,22 @@ import { expect, type Page, test } from "@playwright/test";
 
 import { decision, expectDecision, isMobile, pickProspect, pickRep, setTime } from "./support";
 
-// Regenerates docs/screenshots/phase-4-final. Run it alone, because it needs fresh
-// data: SCREENSHOTS=1 npm run test:e2e -- screenshots
+// Writes to test-results/screenshots, which Git ignores, so the committed images
+// never change by accident. Run it alone, because it needs fresh data:
+// SCREENSHOTS=1 npm run test:e2e -- screenshots
 test.skip(!process.env.SCREENSHOTS, "Set SCREENSHOTS=1 to regenerate");
 
 async function shot(page: Page, name: string, fullPage = true) {
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
   await page.waitForTimeout(700); // Let animations finish.
-  await page.screenshot({ path: `docs/screenshots/phase-4-final/${test.info().project.name}-${name}.png`, fullPage });
+  await page.screenshot({ path: `test-results/screenshots/${test.info().project.name}-${name}.png`, fullPage });
 }
 
 test("screenshots", async ({ page }) => {
   test.setTimeout(240_000);
 
+  await page.goto("/enter");
+  await shot(page, "enter");
   await page.goto("/");
   await expect(decision(page)).toContainText("Preview · nothing saved");
   await shot(page, "dial-now");

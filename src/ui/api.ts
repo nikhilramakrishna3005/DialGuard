@@ -33,6 +33,8 @@ export class ApiError extends Error {
     message: string,
     /** The request may have worked, or can work later. Safe to send again. */
     readonly retryable: boolean,
+    /** The HTTP status, or 0 when no reply arrived. */
+    readonly status = 0,
   ) {
     super(message);
   }
@@ -60,10 +62,17 @@ async function request<T>(
   }
   if (response.ok) return body as T;
   const error = (body as { error?: Partial<ApiError> }).error;
+  // The session ended. Nothing on this screen can work without a new one.
+  if (error?.code === "session_required" && window.location.pathname !== "/enter") {
+    // A full load on purpose, so no data from the old session is kept.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign("/enter");
+  }
   throw new ApiError(
     error?.code ?? "unknown",
     error?.message ?? "Something went wrong.",
     error?.retryable === true || response.status >= 500,
+    response.status,
   );
 }
 
@@ -75,6 +84,9 @@ const dialBody = (input: DialInput) => ({
 });
 
 export const api = {
+  /** Exchanges the access code for a session. Reuse the key to repeat safely. */
+  enter: (accessCode: string, key: string) =>
+    request<{ expiresAt: string }>("session", { body: { accessCode }, key }),
   reps: (signal?: AbortSignal) =>
     request<{ reps: DemoRep[] }>("demo/reps", { signal }),
   contacts: (repId: string, signal?: AbortSignal) =>

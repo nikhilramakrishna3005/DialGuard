@@ -23,6 +23,12 @@ export async function setTime(page: Page, date: string, time: string) {
   await page.getByLabel(/Simulated time/).fill(time);
 }
 
+/** Enters the access code, as a new visitor would. */
+export async function enter(page: Page, code = process.env.DEMO_ACCESS_CODE!) {
+  await page.getByLabel("Access code").fill(code);
+  await page.getByRole("button", { name: "Enter" }).click();
+}
+
 /** What the server has really stored, read from its own API. */
 export async function storedDecisions(page: Page, name: string) {
   const { reps } = await (await page.request.get("/api/demo/reps")).json();

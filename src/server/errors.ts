@@ -4,7 +4,7 @@ import { errorLabel } from "@/db/error-label";
 export class ServiceError extends Error {
   override name = "ServiceError";
   constructor(
-    readonly status: 400 | 403 | 404 | 409 | 422,
+    readonly status: 400 | 401 | 403 | 404 | 409 | 413 | 422 | 429 | 503,
     readonly code: string,
     message: string,
     readonly retryable = false,
@@ -20,6 +20,10 @@ export class ServiceError extends Error {
  */
 export const notFound = (what: string) =>
   new ServiceError(404, "not_found", `${what} not found`);
+
+/** No session, or one that is expired, altered or no longer has a workspace. */
+export const sessionRequired = () =>
+  new ServiceError(401, "session_required", "Enter the access code to continue");
 
 // Lock timeout, deadlock and serialization failure. Postgres has rolled back,
 // so the same request can be sent again.

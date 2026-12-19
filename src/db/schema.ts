@@ -77,6 +77,32 @@ export const organizations = pgTable("organizations", {
   name: text().notNull(),
 });
 
+// One visitor's private copy of both demo agencies. The id is in the visitor's
+// signed cookie. Nothing about the visitor is stored.
+export const demoWorkspaces = pgTable(
+  "demo_workspaces",
+  {
+    id: uuid().primaryKey(),
+    agencyAId: uuid()
+      .notNull()
+      .unique("demo_workspaces_agency_a_key")
+      .references(() => organizations.id),
+    agencyBId: uuid()
+      .notNull()
+      .unique("demo_workspaces_agency_b_key")
+      .references(() => organizations.id),
+    createdAt: processedAt(),
+    expiresAt: instant().notNull(),
+    // Write requests accepted so far, to bound storage.
+    writes: integer().notNull().default(0),
+  },
+  (t) => [
+    check("demo_workspaces_agencies_check", sql`${t.agencyAId} <> ${t.agencyBId}`),
+    check("demo_workspaces_expiry_check", sql`${t.expiresAt} > ${t.createdAt}`),
+    check("demo_workspaces_writes_check", sql`${t.writes} >= 0`),
+  ],
+);
+
 export const reps = pgTable(
   "reps",
   {

@@ -11,14 +11,17 @@ import { getDb } from "@/db/client";
 import { callRequests, contacts } from "@/db/schema";
 import { AGENCY_A_ID, AGENCY_B_ID, seedId } from "@/db/seed";
 import { countRows, rolledBack, expectRejected, useTemporaryDatabase } from "./helpers";
+import { seededSession } from "./session";
 
 // connection() only works inside a Next.js request.
 vi.mock("next/server", () => ({ connection: async () => {} }));
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 120_000 });
 
 let drop: () => Promise<void>;
+let session: Record<string, string>;
 beforeAll(async () => {
   drop = await useTemporaryDatabase();
+  session = await seededSession();
 });
 afterAll(() => drop?.());
 beforeEach(() => void vi.stubEnv("DEMO_MODE", "true"));
@@ -45,7 +48,7 @@ async function call(route: Route, body: unknown, headers: Record<string, string>
     new Request("http://localhost/api", {
       method: "POST",
       body: typeof body === "string" ? body : JSON.stringify(body),
-      headers: { ...(rep ? { "x-demo-rep": rep } : {}), ...headers },
+      headers: { ...session, ...(rep ? { "x-demo-rep": rep } : {}), ...headers },
     }),
   );
   return { status: response.status, headers: response.headers, body: await response.json() };
@@ -54,7 +57,7 @@ const authorizeCall = (body: unknown, key: string = randomUUID(), rep: string | 
   call(authorizeRoute, body, { "idempotency-key": key }, rep);
 async function decisionsFor(query: string, rep: string | null = ANA) {
   const response = await decisionsRoute(
-    new Request(`http://localhost/api/decisions?${query}`, { headers: rep ? { "x-demo-rep": rep } : {} }),
+    new Request(`http://localhost/api/decisions?${query}`, { headers: { ...session, ...(rep ? { "x-demo-rep": rep } : {}) } }),
   );
   return { status: response.status, body: await response.json() };
 }

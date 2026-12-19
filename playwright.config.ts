@@ -2,6 +2,8 @@ import { defineConfig } from "@playwright/test";
 
 // Start with `npm run test:e2e`, which provides a temporary database.
 const PORT = 3999;
+/** Git-ignored, and useless once the run's database is gone. */
+const SESSION_FILE = "test-results/session.json";
 
 export default defineConfig({
   testDir: "tests/e2e",
@@ -13,10 +15,17 @@ export default defineConfig({
   reporter: "list",
   use: { baseURL: `http://localhost:${PORT}`, timezoneId: "America/Los_Angeles" },
   projects: [
-    { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
+    // Enters the access code once. The other projects share that workspace.
+    { name: "setup", testMatch: "enter.setup.ts" },
+    {
+      name: "desktop",
+      dependencies: ["setup"],
+      use: { storageState: SESSION_FILE, viewport: { width: 1440, height: 900 } },
+    },
     {
       name: "mobile",
-      use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 },
+      dependencies: ["setup"],
+      use: { storageState: SESSION_FILE, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 },
     },
   ],
   webServer: {

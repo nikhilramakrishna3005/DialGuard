@@ -165,7 +165,7 @@ This replaces the step order in the transaction section. Authorize, in one read 
 - **Fail closed:** the dial, opt-out and decision endpoints return 403 `demo_mode_required` unless `DEMO_MODE` is exactly `true`. This happens before the `x-demo-rep` header or the database is read. `/api/health` is not affected.
 - **Simulated time:** a decision made with a caller-chosen `effectiveAt` has `simulatedTime: true` in every response. If it passes, its message says it doesn't authorize a call now. `decisions.time_simulated` stores this, and a check constraint requires an unmarked decision to use the server's time. Its reserved attempt still counts toward limits, which can only make later answers stricter.
 
-**Before any public deployment:** demo mode gives anyone who can reach the API full access to the demo data. It needs access protection, such as Vercel deployment protection, and visitor isolation, so visitors can't see or change each other's data. Neither exists yet. `POST /api/demo/sandbox`, the planned isolation, is not implemented. Never set `DEMO_MODE=true` on an unprotected public deployment.
+**Before any public deployment:** demo mode gives anyone who can reach the API full access to the demo data. It needs access protection, such as Vercel deployment protection, and visitor isolation, so visitors can't see or change each other's data. Both were added in Phase 5; see [A15](#a15-access-visitor-workspaces-and-lasting-retries-phase-5). Never set `DEMO_MODE=true` on an unprotected public deployment.
 
 ### A14. Product UI (Phase 4)
 
@@ -174,12 +174,24 @@ This replaces the Phase 4 prompt where they differ.
 - **Three screens, not one page with a tab:** Dial, Scenarios and History. Scenarios was added so the main rules can be explored without setting up each call.
 - **Wording:** the statuses are "Checks passed", "Don't call" and "Needs review". "Ready to dial" was dropped because it reads as clearance to call. For the same reason, the UI replaces the engine's sentence for a pass with a fixed one that says it isn't legal clearance.
 - **Read endpoints added:** `GET /api/demo/reps`, `/api/contacts`, `/api/contacts/[id]`, `/api/history` and `/api/decisions/[id]`. They write nothing, are closed unless demo mode is on, and are limited to the rep's organization. The rep list shows only the first demo agency. `GET /api/decisions` is unchanged.
-- **Retries:** the browser keeps one idempotency key per exact call until it gets a definite answer, so retrying after a lost reply can't reserve a second attempt. The key is in memory only. Reloading the page forgets it.
+- **Retries:** the browser keeps one idempotency key per exact call until it gets a definite answer, so retrying after a lost reply can't reserve a second attempt. A15 describes how it is stored.
 - **Scenarios state no outcomes:** they hold inputs only, and every result shown comes from the API. The race scenario sends real simultaneous requests on a simulated day with no attempts yet.
 - **Simulated times:** a chosen time is the prospect's local time. Attempts after the evaluated time are labeled as not counted, because the engine ignores them.
 - **Two clocks:** the prospect header always shows their live local time. The decision panel shows the time that was evaluated, marked as a simulated time or a current-time simulation.
 - **Calling hours bar:** it names the configured rules that set the hours for that call, says when a rule may not apply, and states that it is not a general legal window.
 - **Browser tests** run the production build against a temporary database on the test branch.
+
+### A15. Access, visitor workspaces and lasting retries (Phase 5)
+
+This replaces the Phase 5 and 6 prompts where they differ, and the statements in A13 that neither protection exists. Policy comparison, the optional Phase 5, was not built.
+
+- **Access code:** `POST /api/session` replaces the planned `POST /api/demo/sandbox`. The cookie is `__Host-` prefixed, HttpOnly, Secure and SameSite=Lax. It holds a workspace id and an expiry, signed with HMAC-SHA256. The access code is part of the signing key.
+- **Order of checks:** demo mode, configuration, same origin for writes, session signature and expiry. Only then is the database read, to check that the workspace is live and find the rep inside it. `src/proxy.ts` protects pages, and each API route checks for itself.
+- **Fail closed:** a missing or short access code or secret gives 503 everywhere. No setting or environment skips the checks.
+- **Workspaces:** `demo_workspaces` (migration `0006`) links a session to its own Agency A and Agency B. Both are created in one transaction, under one lock. The workspace id is derived from the request key, so a repeat finds the same workspace.
+- **Write limit:** each write is counted in its own statement before the service runs. The authorization transaction and its locks are unchanged. A retry of a saved authorization is always answered.
+- **Retries:** this replaces the note in A14 that a reload forgets the key. The exact request and its key are kept in `sessionStorage` from before sending until the outcome is known. After a reload, Dial reopens that call and offers only a retry. Closing the tab still forgets it.
+- **Health:** `/api/health` is public, so it no longer queries the database without a session.
 
 ## Scope and legal basis
 

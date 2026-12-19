@@ -46,6 +46,7 @@ const button = (name: string) => screen.findByRole("button", { name });
 
 afterEach(() => {
   cleanup();
+  sessionStorage.clear();
   vi.unstubAllGlobals();
 });
 
@@ -83,6 +84,61 @@ describe("Dial screen", () => {
     await userEvent.click(await button("Simulate call"));
     await screen.findByText(/Saved to history/);
     expect(keys[3]).not.toBe(keys[0]);
+  });
+
+  it("reopens an unanswered call after a reload, and repeats it exactly", async () => {
+    const bodies: unknown[] = [];
+    const keys = serve({ authorize: [offline, ok({ ...saved, replayed: true })] });
+    const real = globalThis.fetch;
+    vi.stubGlobal("fetch", (url: string, init: RequestInit) => {
+      if (url.endsWith("dial/authorize")) bodies.push(init.body);
+      return real(url, init);
+    });
+    open();
+    await userEvent.click(await button("Simulate call"));
+    await screen.findByText("We didn’t get an answer");
+    cleanup(); // The page goes away, with everything it held in memory.
+
+    open();
+    expect(await screen.findByText(/its result never reached this page/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Simulate call" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Back to preview" })).toBeNull();
+    await userEvent.click(await button("Try again"));
+    expect(await screen.findByText(/nothing was saved twice/)).toBeTruthy();
+    expect(keys).toHaveLength(2);
+    expect(keys[1]).toBe(keys[0]);
+    expect(bodies[1]).toBe(bodies[0]);
+    expect(sessionStorage.getItem("dialguard.pending")).toBe("{}");
+  });
+
+  it("stores the key before sending, so a reload during the request is safe", async () => {
+    const keys = serve({ authorize: [() => new Promise(() => {}), ok(saved)] });
+    open();
+    await userEvent.click(await button("Simulate call"));
+    cleanup();
+    open();
+    await userEvent.click(await button("Try again"));
+    await screen.findByText(/Saved to history/);
+    expect(keys[1]).toBe(keys[0]);
+  });
+
+  it("keeps the key when a retry is refused without learning the first outcome", async () => {
+    const keys = serve({ authorize: [offline, failure(409, "lock_timeout", true), failure(429, "workspace_full", false), ok(saved)] });
+    open();
+    await userEvent.click(await button("Simulate call"));
+    for (let i = 0; i < 3; i++) await userEvent.click(await button("Try again"));
+    await screen.findByText(/Saved to history/);
+    expect(keys).toHaveLength(4);
+    expect(new Set(keys).size).toBe(1);
+  });
+
+  it("ignores stored calls from another workspace", async () => {
+    sessionStorage.setItem("dialguard.pending", JSON.stringify({
+      old: { key: "k", repId: "other-rep", input: { contactId: "other", phoneNumberId: "x", subject: "final_expense" }, when: { mode: "now" } },
+    }));
+    serve({});
+    open();
+    expect(await screen.findByText("Checks passed")).toBeTruthy();
   });
 
   it("uses a new key after a definite refusal", async () => {

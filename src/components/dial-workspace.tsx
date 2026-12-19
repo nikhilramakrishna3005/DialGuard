@@ -17,6 +17,7 @@ import {
   type When,
   whenFrom,
 } from "@/ui/format";
+import { clearPending, findPending, intentOf, savePending } from "@/ui/pending";
 import { useSession } from "@/ui/session";
 import { useNow, useResource } from "@/ui/use-resource";
 import { CheckList, checkSummary } from "./checks";
@@ -26,13 +27,6 @@ import { Modal } from "./modal";
 import { OptOutDialog } from "./opt-out-dialog";
 import { Avatar, Button, ErrorNote, InlineSelect } from "./primitives";
 import { ProspectList } from "./prospects";
-
-/**
- * Keys for authorizations that haven't been confirmed, by exact request. Trying
- * the same call again uses the same key, so a lost reply can't reserve a second
- * attempt. Kept outside the component so that leaving the screen keeps them.
- */
-const pendingKeys = new Map<string, string>();
 
 export function DialWorkspace() {
   const { contacts, reps, draft, refreshContacts } = useSession();
@@ -51,7 +45,7 @@ export function DialWorkspace() {
     subject: draft.subject,
     effectiveAt,
   };
-  const intent = JSON.stringify([rep.id, input]);
+  const intent = intentOf(rep.id, input);
 
   return (
     <div className="grid gap-x-14 lg:grid-cols-[19rem_minmax(0,1fr)]">
@@ -197,8 +191,11 @@ type AreaProps = {
 
 /** The preview, the simulation and its result, for one exact set of inputs. */
 function DecisionArea({ intent, rep, contact, phone, input, onSaved, onOptOut, details }: AreaProps) {
-  const { update } = useSession();
-  const preview = useResource(intent, (signal) => api.preview(rep.id, input, signal), 60_000);
+  const { draft, update } = useSession();
+  // A request whose outcome isn't known. It must be resolved before this exact
+  // call can be made again, so there is no preview until then.
+  const [unanswered, setUnanswered] = useState(() => findPending(intent) !== undefined);
+  const preview = useResource(unanswered ? null : intent, (signal) => api.preview(rep.id, input, signal), 60_000);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<Decision | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
@@ -206,19 +203,25 @@ function DecisionArea({ intent, rep, contact, phone, input, onSaved, onOptOut, d
   const zones = phone.tzCandidates;
 
   async function simulate() {
-    const key = pendingKeys.get(intent) ?? crypto.randomUUID();
-    pendingKeys.set(intent, key);
+    const earlier = findPending(intent);
+    const pending = earlier ?? { key: crypto.randomUUID(), repId: rep.id, input, when: draft.when };
+    // Stored before sending, so a reload at any moment can't lose the key.
+    savePending(pending);
     setSaving(true);
     setError(null);
     try {
-      const decision = await api.authorize(rep.id, input, key);
-      pendingKeys.delete(intent);
+      const decision = await api.authorize(pending.repId, pending.input, pending.key);
+      clearPending(intent);
+      setUnanswered(false);
       setSaved(decision);
       onSaved();
     } catch (reason) {
       const failure = reason instanceof ApiError ? reason : new ApiError("unknown", "Something went wrong.", true);
-      // A definite refusal saved nothing, so the next try is a new request.
-      if (!failure.retryable) pendingKeys.delete(intent);
+      // A refusal saved nothing. But if an earlier try is still unanswered, most
+      // refusals say nothing about it. Only these mean the request can't exist.
+      const refused = failure.status >= 400 && failure.status < 500;
+      if (refused && (!earlier || [400, 404, 422].includes(failure.status))) clearPending(intent);
+      setUnanswered(findPending(intent) !== undefined);
       setError(failure);
     } finally {
       setSaving(false);
@@ -235,18 +238,19 @@ function DecisionArea({ intent, rep, contact, phone, input, onSaved, onOptOut, d
   const tryTime = (iso: string) => update({ when: whenFrom(iso, zones[0]) });
 
   let panel;
-  if (error) {
+  if (error || unanswered) {
+    const title = unanswered ? "We didn’t get an answer" : error?.code === "lock_timeout" ? "This prospect is busy" : "This wasn’t saved";
     panel = (
-      <NoAnswerPanel title={error.code === "lock_timeout" ? "This prospect is busy" : "We didn’t get an answer"}>
-        <ErrorNote error={error} />
-        {error.retryable && error.code !== "lock_timeout" && (
+      <NoAnswerPanel title={title}>
+        {error ? <ErrorNote error={error} /> : <p className="text-lg">This call was sent, but its result never reached this page.</p>}
+        {unanswered && (
           <p className="mt-2 text-lg text-soft">
             Trying again repeats the same request, so it can’t use two attempts.
           </p>
         )}
         <div className="mt-7 flex flex-wrap gap-3">
           <Button onClick={simulate} disabled={saving}>{saving ? "Trying…" : "Try again"}</Button>
-          <Button look="quiet" onClick={startOver} disabled={saving}>Back to preview</Button>
+          {!unanswered && <Button look="quiet" onClick={startOver} disabled={saving}>Back to preview</Button>}
         </div>
       </NoAnswerPanel>
     );
@@ -272,6 +276,7 @@ function DecisionArea({ intent, rep, contact, phone, input, onSaved, onOptOut, d
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <Button look="onColor" onClick={startOver}>Check again</Button>
             <p className="max-w-md text-[16px] leading-snug">
+              {saved.replayed && "Your first try had gone through, so nothing was saved twice. "}
               {saved.attemptId ? "One simulated attempt was reserved. Nobody was called." : "No attempt was used. Nobody was called."}
             </p>
           </div>
@@ -301,7 +306,7 @@ function DecisionArea({ intent, rep, contact, phone, input, onSaved, onOptOut, d
       )}
       {details(result?.effectiveAt)}
       <OptOutRow contact={contact} phone={phone} onOpen={() => setOptingOut(true)} />
-      {result && !error && (
+      {result && !error && !unanswered && (
         <details className="group mt-6 border-t border-line">
           <summary className="flex items-center gap-4 rounded-xl py-5">
             <span className="min-w-0 flex-1">

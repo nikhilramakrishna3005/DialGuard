@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
 
 import { config } from "dotenv";
 
@@ -14,7 +15,13 @@ async function main() {
     process.exitCode = await new Promise<number>((resolve) => {
       spawn("npx", ["playwright", "test", ...process.argv.slice(2)], {
         stdio: "inherit",
-        env: { ...process.env, DEMO_MODE: "true" },
+        env: {
+          ...process.env,
+          DEMO_MODE: "true",
+          // New for each run, and never the ones in .env.local.
+          DEMO_ACCESS_CODE: randomBytes(15).toString("base64url"),
+          DEMO_SESSION_SECRET: randomBytes(48).toString("base64url"),
+        },
       }).on("exit", (code) => resolve(code ?? 1));
     });
   } finally {

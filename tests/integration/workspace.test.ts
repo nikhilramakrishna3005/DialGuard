@@ -11,6 +11,7 @@ import { GET as historyRoute } from "@/app/api/history/route";
 import { getDb } from "@/db/client";
 import { AGENCY_A_ID, AGENCY_B_ID, seedId } from "@/db/seed";
 import { countRows, useTemporaryDatabase } from "./helpers";
+import { seededSession } from "./session";
 
 // connection() only works inside a Next.js request.
 vi.mock("next/server", () => ({ connection: async () => {} }));
@@ -25,7 +26,7 @@ async function authorize(key: string, rep = ANA, at = "2026-12-16T10:00:00-06:00
   const response = await authorizeRoute(
     new Request("http://localhost/api", {
       method: "POST",
-      headers: { "x-demo-rep": rep, "idempotency-key": randomUUID() },
+      headers: { ...session, "x-demo-rep": rep, "idempotency-key": randomUUID() },
       body: JSON.stringify({
         contactId: contact(key),
         phoneNumberId: seedId(AGENCY_A_ID, "phone", key, "0"),
@@ -41,7 +42,7 @@ async function authorize(key: string, rep = ANA, at = "2026-12-16T10:00:00-06:00
 }
 
 const request = (query = "", rep: string | null = ANA) =>
-  new Request(`http://localhost/api?${query}`, { headers: rep ? { "x-demo-rep": rep } : {} });
+  new Request(`http://localhost/api?${query}`, { headers: { ...session, ...(rep ? { "x-demo-rep": rep } : {}) } });
 const read = async (response: Promise<Response>) => {
   const { status, body } = await response.then(async (r) => ({ status: r.status, body: await r.json() }));
   return { status, body };
@@ -50,10 +51,12 @@ const params = (id: string) => ({ params: Promise.resolve({ id }) });
 const history = (query = "", rep: string | null = ANA) => read(historyRoute(request(query, rep)));
 
 let drop: () => Promise<void>;
+let session: Record<string, string>;
 let saved: { decisionId: string; outcome: string; attemptId: string | null; replayed: boolean }[];
 beforeAll(async () => {
   drop = await useTemporaryDatabase();
   vi.stubEnv("DEMO_MODE", "true");
+  session = await seededSession();
   saved = [
     await authorize("txCold"),
     await authorize("txOptedOut", BEN),
@@ -65,7 +68,7 @@ beforeEach(() => void vi.stubEnv("DEMO_MODE", "true"));
 afterEach(() => void vi.unstubAllEnvs());
 
 const everyRoute = (rep: string | null, contactId = contact("txCold"), decisionId = saved[0].decisionId) => ({
-  reps: () => read(repsRoute()),
+  reps: () => read(repsRoute(request("", rep))),
   contacts: () => read(contactsRoute(request("", rep))),
   contact: () => read(contactRoute(request("", rep), params(contactId))),
   history: () => history("", rep),

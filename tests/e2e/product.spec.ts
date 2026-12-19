@@ -142,6 +142,50 @@ test("a lost reply can be retried without using two attempts", async ({ page }) 
   expect((await storedDecisions(page, "Rosa Delmar")).length).toBe(before.length + 1);
 });
 
+test("a lost reply survives a reload, without a second decision or attempt", async ({ page }) => {
+  await page.goto("/");
+  await pickProspect(page, "Lorraine Pruitt");
+  await setTime(page, ownDay(), "11:30");
+  await expectDecision(page, "Checks passed");
+  const before = await storedDecisions(page, "Lorraine Pruitt");
+
+  const sent: { key: string; body: string | null }[] = [];
+  await page.route("**/api/dial/authorize", async (route) => {
+    sent.push({ key: route.request().headers()["idempotency-key"], body: route.request().postData() });
+    if (sent.length > 1) return route.continue();
+    expect((await route.fetch()).status()).toBe(200); // Saved and committed.
+    await route.abort(); // But the browser never hears.
+  });
+  await page.getByRole("button", { name: "Simulate call" }).click();
+  await expect(decision(page)).toContainText("We didn’t get an answer");
+  expect((await storedDecisions(page, "Lorraine Pruitt")).length).toBe(before.length + 1);
+
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1, name: "Lorraine Pruitt" })).toBeVisible();
+  await expect(decision(page)).toContainText("its result never reached this page");
+  await expect(page.getByRole("button", { name: "Simulate call" })).toBeHidden();
+  await expectAccessible(page);
+  await decision(page).getByRole("button", { name: "Try again" }).click();
+  await expect(decision(page)).toContainText("nothing was saved twice");
+  expect(sent).toHaveLength(2);
+  expect(sent[1]).toEqual(sent[0]);
+
+  const after = await storedDecisions(page, "Lorraine Pruitt");
+  expect(after.length).toBe(before.length + 1);
+  expect(after.filter((d) => d.attemptId).length).toBe(before.filter((d) => d.attemptId).length + 1);
+
+  // Resolved, so the same call made again is a new request with a new key.
+  await page.reload();
+  await setTime(page, ownDay(), "11:30");
+  await pickProspect(page, "Lorraine Pruitt");
+  await expectDecision(page, "Checks passed");
+  await page.getByRole("button", { name: "Simulate call" }).click();
+  await expect(decision(page)).toContainText("Saved to history");
+  expect(sent[2].body).toBe(sent[0].body);
+  expect(sent[2].key).not.toBe(sent[0].key);
+  expect((await storedDecisions(page, "Lorraine Pruitt")).length).toBe(before.length + 2);
+});
+
 test("a failed check never looks like a pass", async ({ page }) => {
   await page.route("**/api/dial/preview", (route) => route.abort());
   await page.goto("/");

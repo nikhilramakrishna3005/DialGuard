@@ -6,6 +6,7 @@ import { demoContacts } from "@/demo/data";
 import type { Subject } from "@/engine";
 import { api, type ApiError, type ContactSummary, type DemoRep } from "./api";
 import type { When } from "./format";
+import { latestPending } from "./pending";
 import { useResource } from "./use-resource";
 
 /** The call being set up on the Dial screen. Kept while moving between screens. */
@@ -38,6 +39,8 @@ const SessionContext = createContext<Value>({ status: "loading" });
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [changes, setChanges] = useState<Partial<Draft>>({});
+  // After a reload, reopen the call whose answer never arrived.
+  const [unanswered] = useState(latestPending);
   // Reps and contacts belong to one organization, so any of its reps can load
   // them, and switching reps doesn't reload anything.
   const loaded = useResource("session", async (signal) => {
@@ -52,22 +55,30 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     value = { status: "error", error: loaded.error, retry: loaded.retry };
   } else if (loaded.data) {
     const { reps, contacts } = loaded.data;
+    const known =
+      unanswered &&
+      reps.some((r) => r.id === unanswered.repId) &&
+      contacts.some((c) => c.id === unanswered.input.contactId);
+    const wanted: Partial<Draft> = {
+      ...(known && { ...unanswered.input, repId: unanswered.repId, when: unanswered.when }),
+      ...changes,
+    };
     const contact =
-      contacts.find((c) => c.id === changes.contactId) ??
+      contacts.find((c) => c.id === wanted.contactId) ??
       contacts.find((c) => c.name === FIRST_PROSPECT) ??
       contacts[0];
-    const phone = contact?.phones.find((p) => p.id === changes.phoneNumberId) ?? contact?.phones[0];
+    const phone = contact?.phones.find((p) => p.id === wanted.phoneNumberId) ?? contact?.phones[0];
     value = {
       status: "ready",
       session: {
         reps,
         contacts,
         draft: {
-          repId: changes.repId ?? reps[0]?.id,
+          repId: wanted.repId ?? reps[0]?.id,
           contactId: contact?.id,
           phoneNumberId: phone?.id,
-          subject: changes.subject ?? "final_expense",
-          when: changes.when ?? { mode: "now" },
+          subject: wanted.subject ?? "final_expense",
+          when: wanted.when ?? { mode: "now" },
         },
         update: (change) => setChanges((current) => ({ ...current, ...change })),
         refreshContacts: loaded.refresh,

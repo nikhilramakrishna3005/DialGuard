@@ -68,6 +68,9 @@ const historySchema = z.strictObject({
 });
 export type HistoryQuery = z.output<typeof historySchema>;
 
+const sessionSchema = z.strictObject({ accessCode: z.string().min(1).max(200) });
+export const parseSessionRequest = (body: unknown) => parse(sessionSchema, body);
+
 const idempotencyKeySchema = z.string().regex(/^[\x21-\x7e]{1,200}$/);
 
 function parse<S extends z.ZodType>(schema: S, input: unknown): z.output<S> {

@@ -1,21 +1,43 @@
-import { and, asc, eq, inArray, isNull, or } from "drizzle-orm";
+import { and, asc, eq, gt, inArray, isNull, or, sql } from "drizzle-orm";
 
 import * as schema from "@/db/schema";
 import type { Executor } from "@/db/seed";
 import type { Facts, PolicySnapshot } from "@/engine";
-import { notFound } from "./errors";
+import { notFound, sessionRequired } from "./errors";
 import type { DialRequest } from "./requests";
 
 /** Who is acting. The organization always comes from the rep's own row. */
 export type Actor = { repId: string; orgId: string };
 
-export async function resolveActor(db: Executor, repId: string): Promise<Actor> {
-  const [rep] = await db
-    .select({ repId: schema.reps.id, orgId: schema.reps.orgId })
-    .from(schema.reps)
-    .where(eq(schema.reps.id, repId));
-  if (!rep) throw notFound("Representative");
-  return rep;
+/**
+ * Finds a rep inside the visitor's own workspace. A rep from any other
+ * workspace gets the same answer as one that doesn't exist.
+ */
+export async function resolveActor(
+  db: Executor,
+  workspaceId: string,
+  repId: string,
+): Promise<Actor> {
+  const { demoWorkspaces: workspaces, reps } = schema;
+  const [row] = await db
+    .select({ repId: reps.id, orgId: reps.orgId })
+    .from(workspaces)
+    .leftJoin(
+      reps,
+      and(
+        eq(reps.id, repId),
+        or(
+          eq(reps.orgId, workspaces.agencyAId),
+          eq(reps.orgId, workspaces.agencyBId),
+        ),
+      ),
+    )
+    .where(
+      and(eq(workspaces.id, workspaceId), gt(workspaces.expiresAt, sql`now()`)),
+    );
+  if (!row) throw sessionRequired();
+  if (!row.repId || !row.orgId) throw notFound("Representative");
+  return { repId: row.repId, orgId: row.orgId };
 }
 
 /**
