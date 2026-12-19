@@ -18,6 +18,8 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
+import type { Applicability, RuleParams, Subject } from "../engine/types";
+
 // Tenant isolation: parents expose unique (org_id, id), and children reference
 // them with composite foreign keys. Rows that name both a contact and a phone
 // number use (org_id, contact_id, phone_number_id), so the number must belong
@@ -61,20 +63,6 @@ export const decisionOutcome = pgEnum("decision_outcome", [
   "blocked",
   "review_required",
 ]);
-
-export type RuleParams =
-  | { start: string; end: string } // calling_window, local HH:mm
-  | { max: number; windowHours: number; sameSubject: boolean } // frequency_cap
-  | { max: number } // daily_cap
-  | { weekdays: number[] } // day_restriction, Luxon weekdays (7 = Sunday)
-  | Record<string, never>; // opt_out, state_dnc
-
-export type RuleApplicability = {
-  states: string[] | "*";
-  callTypes?: string[];
-  excludeBases?: (typeof solicitationBasis.enumValues)[number][];
-  exemptions?: ("insurance_license_in_scope" | "existing_relationship")[];
-};
 
 const id = () => uuid().primaryKey().defaultRandom();
 const opSeq = () => bigint({ mode: "number" });
@@ -139,6 +127,8 @@ export const contacts = pgTable(
     solicitationBasis: solicitationBasis().notNull(),
     lastPurchaseAt: instant(),
     lastInquiryAt: instant(),
+    // Null means no termination is recorded.
+    relationshipTerminatedAt: instant(),
     // Last operation number. Taken under SELECT ... FOR UPDATE on this row.
     opSeq: opSeq().notNull().default(0),
   },
@@ -223,7 +213,7 @@ export const policyRules = pgTable(
     ruleGroup: text(),
     kind: ruleKind().notNull(),
     params: jsonb().$type<RuleParams>().notNull(),
-    applicability: jsonb().$type<RuleApplicability>().notNull(),
+    applicability: jsonb().$type<Applicability>().notNull(),
     interpretationNote: text(),
     citationLabel: text().notNull(),
     // Null for agency choices that have no external source.
@@ -292,7 +282,7 @@ export const callAttempts = pgTable(
     repId: uuid().notNull(),
     contactId: uuid().notNull(),
     phoneNumberId: uuid().notNull(),
-    subject: text().notNull(),
+    subject: text().$type<Subject>().notNull(),
     callType: text().notNull(),
     productLine: text(),
     status: attemptStatus().notNull().default("reserved"),

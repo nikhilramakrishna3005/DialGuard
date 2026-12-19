@@ -14,7 +14,7 @@ const CFR_64_1200 =
 const OK_775C_4 =
   "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os15.pdf?section=15-775C.4";
 
-const SOLICITATION = ["commercial_solicitation"];
+const SOLICITATION: ["commercial_solicitation"] = ["commercial_solicitation"];
 
 export const mandatoryRules: PolicyRuleSeed[] = [
   {
@@ -30,7 +30,10 @@ export const mandatoryRules: PolicyRuleSeed[] = [
 const okApplicability: PolicyRuleSeed["applicability"] = {
   states: ["OK"],
   callTypes: SOLICITATION,
-  exemptions: ["insurance_license_in_scope", "existing_relationship"],
+  exemptions: [
+    "insurance_license_in_scope",
+    "oklahoma_existing_business_relationship",
+  ],
 };
 const okCitation = {
   citationLabel: "15 O.S. § 775C.4; exemptions § 775C.5(8), (20)",
@@ -45,7 +48,8 @@ export const statutoryRules: PolicyRuleSeed[] = [
     applicability: {
       states: "*",
       callTypes: SOLICITATION,
-      excludeBases: ["requested", "existing_relationship"],
+      excludeBases: ["requested"],
+      exemptions: ["federal_established_business_relationship"],
     },
     citationLabel: "47 CFR 64.1200(c)(1), (f)(5), (f)(15)",
     citationUrl: CFR_64_1200,
@@ -71,7 +75,8 @@ export const statutoryRules: PolicyRuleSeed[] = [
     applicability: {
       states: ["FL"],
       callTypes: SOLICITATION,
-      excludeBases: ["requested", "existing_relationship"],
+      excludeBases: ["requested"],
+      exemptions: ["florida_prior_or_existing_business_relationship"],
     },
     citationLabel: "Fla. Stat. § 501.059(4), (1)(k)",
     citationUrl: `${FL_STATUTES}/501.059`,

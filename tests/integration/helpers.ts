@@ -80,7 +80,7 @@ export const attemptRow = (t: Tenant, opSeq = 1) => ({
   repId: t.repId,
   contactId: t.contactId,
   phoneNumberId: t.phoneId,
-  subject: "final_expense",
+  subject: "final_expense" as const,
   callType: "commercial_solicitation",
   opSeq,
   effectiveAt: EFFECTIVE_AT,

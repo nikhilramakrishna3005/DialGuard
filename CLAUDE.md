@@ -31,6 +31,9 @@ An independent, synthetic-data prototype of an explainable, tenant-aware pre-dia
 - Triggers live in migrations `0001` and `0002` in `drizzle/`, not in `src/db/schema.ts`.
 - `opt_outs`, `decisions` and `audit_events` are append-only.
 - To change seeded policy rules, publish a new version in `src/db/seed.ts`. Never edit a released version.
+- `src/engine` is pure: it may import only luxon, zod and its own files, and never reads the clock. ESLint enforces this.
+- State coverage is in `src/engine/coverage.ts`, and call subjects are `subjectSchema` in `src/engine/types.ts`. Validate subjects at the API boundary; never accept free text.
+- Bump `ENGINE_VERSION` when a change can alter an evaluation.
 - Integration tests leave a small fixture on the test branch (see README). Never add resets.
 - Database access goes through `src/db/client.ts` (`drizzle-orm/neon-serverless`, WebSocket Pool). Do not switch to `neon-http`: it has no interactive transactions.
 - Cache Components is enabled, so routes must not export `runtime` or `dynamic`. Node.js is the default runtime. Call `await connection()` in handlers that must run per request.

@@ -1,4 +1,5 @@
 import type { contacts, repLicenses } from "@/db/schema";
+import type { Subject } from "@/engine";
 
 // Synthetic people only. Phone numbers use the 555-01xx range, which is
 // reserved for fictional use.
@@ -42,7 +43,7 @@ export type ContactSeed = {
   lastInquiryAt?: string;
   phones: { e164: string; tz: string[]; onStateDnc: boolean | null }[];
   /** Past calls, in order. `phone` is an index into `phones`. */
-  attempts?: { rep: RepKey; phone: number; subject: string; at: string }[];
+  attempts?: { rep: RepKey; phone: number; subject: Subject; at: string }[];
   /** Number-specific when `phone` is set, otherwise contact-wide. */
   optOut?: { rep: RepKey; phone?: number; source: string };
 };
@@ -50,8 +51,8 @@ export type ContactSeed = {
 const CENTRAL = ["America/Chicago"];
 const EASTERN = ["America/New_York"];
 
-export const FINAL_EXPENSE = "final_expense";
-export const MORTGAGE_PROTECTION = "mortgage_protection";
+export const FINAL_EXPENSE = "final_expense" satisfies Subject;
+export const MORTGAGE_PROTECTION = "mortgage_protection" satisfies Subject;
 
 export const demoContacts = {
   okCold: {

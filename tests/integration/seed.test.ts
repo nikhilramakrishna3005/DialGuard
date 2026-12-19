@@ -142,6 +142,37 @@ it("replaces an older active version without changing its rules", () =>
     expect(await v1Rules()).toEqual(before);
   }));
 
+it("replaces statutory v1 with v2 and keeps v1 as it was", () =>
+  rolledBack(async (tx) => {
+    const isStatutory = eq(schema.policySets.layer, "statutory");
+    expect(await tx.$count(schema.policySets, isStatutory)).toBe(0);
+    const [v1] = await tx
+      .insert(schema.policySets)
+      .values({ orgId: null, layer: "statutory", version: 1 })
+      .returning();
+    await tx.insert(schema.policyRules).values(ruleRow(v1.id));
+    await tx
+      .update(schema.policySets)
+      .set({ status: "active" })
+      .where(eq(schema.policySets.id, v1.id));
+    const v1Rules = () =>
+      tx.select().from(schema.policyRules).where(eq(schema.policyRules.policySetId, v1.id));
+    const before = await v1Rules();
+
+    await seedDemo(tx);
+    expect(
+      await tx
+        .select({ version: schema.policySets.version, status: schema.policySets.status })
+        .from(schema.policySets)
+        .where(isStatutory)
+        .orderBy(schema.policySets.version),
+    ).toEqual([
+      { version: 1, status: "retired" },
+      { version: 2, status: "active" },
+    ]);
+    expect(await v1Rules()).toEqual(before);
+  }));
+
 it("seeds a third, independent organization for a sandbox", () =>
   rolledBack(async (tx) => {
     await seedDemo(tx);

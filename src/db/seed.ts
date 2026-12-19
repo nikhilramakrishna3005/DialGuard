@@ -242,10 +242,12 @@ async function seedGlobalPolicies(db: Executor) {
       version: 1,
       rules: mandatoryRules,
     });
+    // v1 exempted contacts on a relationship label alone. v2 needs evidence.
+    // Databases seeded before v2 keep v1 as a retired version.
     await seedPolicySet(tx, {
       orgId: null,
       layer: "statutory",
-      version: 1,
+      version: 2,
       rules: statutoryRules,
     });
   });

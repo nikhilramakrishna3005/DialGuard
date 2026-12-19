@@ -1,3 +1,4 @@
+import type { Subject } from "@/engine";
 import {
   type ContactKey,
   FINAL_EXPENSE,
@@ -11,7 +12,7 @@ export type Scenario = {
   contact: ContactKey;
   /** Index into the contact's phones. */
   phone: number;
-  subject: string;
+  subject: Subject;
   callType: "commercial_solicitation";
   productLine: "life";
   effectiveAt: string;
@@ -26,7 +27,7 @@ const row = (
   effectiveAt: string,
   expected: Scenario["expected"],
   deciding: string,
-  subject = FINAL_EXPENSE,
+  subject: Subject = FINAL_EXPENSE,
 ): Scenario => ({
   id,
   rep,

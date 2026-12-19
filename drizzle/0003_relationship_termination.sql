@@ -1,0 +1,1 @@
+ALTER TABLE "contacts" ADD COLUMN "relationship_terminated_at" timestamp with time zone;

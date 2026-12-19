@@ -21,18 +21,19 @@ Check these cases in order and use the first that matches:
 
 | Recorded dates | Relationship | FED-HOURS applicability |
 |---|---|---|
+| The relationship was terminated on or before `effectiveAt` | Ended, whatever the dates say | Applies, unless the call was requested |
+| The termination date is in the future | Unknown: the data is invalid | Unknown |
 | Either date qualifies | Established | Does not apply |
 | Either date is in the future | Unknown: the data is invalid | Unknown |
-| A date is missing, and the basis is `existing_relationship` or `unknown` | Unknown: the facts are incomplete | Unknown |
+| Timezone candidates disagree on expiry | Unknown | Unknown |
+| A date is missing, and the basis is not `cold` | Unknown: the facts are incomplete | Unknown |
 | Anything else, such as expired dates, or no dates on a `cold` contact | Not established | Applies, unless the call was requested |
 
 Unknown applicability follows the normal truth table: a passing check passes, and a failing or unknown check gives `review_required`. Prior express invitation or permission (`requested`) remains a separate exclusion.
 
-Phase 2 work that follows from this:
+A `cold` basis records that there is no relationship, so missing dates on a cold contact are confirmed absence, not missing evidence. `contacts.relationship_terminated_at` records a termination. After one, no purchase or inquiry qualifies until that date is cleared.
 
-- The seeded statutory v1 lists `existing_relationship` in FED-HOURS `excludeBases`, which is the label-only behavior ruled out here. Publish a statutory v2 that expresses the date test. Never edit v1.
-- Add unit tests for qualifying, boundary, missing, expired and future dates, for both purchases and inquiries.
-- The 18-month and 3-month periods come from the federal rule. Do not apply them to Oklahoma or Florida rules without a source. How the Oklahoma existing-relationship exemption (§ 775C.5(20)) and the FL-DNC exclusion should treat a label without supporting dates is an open question to settle before Phase 2.
+Statutory v2 implements this with the exemption `federal_established_business_relationship`. Statutory v1, which exempted on the label alone, is retired and unchanged. The engine rejects v1's label-based conditions as malformed.
 
 The tax-exempt nonprofit exemption is out of scope. No nonprofit scenarios, data or rules are modelled.
 
@@ -58,6 +59,60 @@ Both have `rule_group` FL-CONSERVATIVE and the same citations and interpretation
 ### A5. Seeding never resets data
 
 The seed only inserts missing rows and publishes new policy versions. It replaces the truncating seed described under Phase 1.
+
+### A6. State business relationships
+
+The federal 18-month and 3-month periods are not applied to Oklahoma or Florida. Each state has its own predicate, and a relationship label alone is never enough. These are illustrative assumptions for the MVP, accepted on review. They are not legal findings about what either statute requires, and they need review by counsel.
+
+The evidence must concern the same seller and predate `effectiveAt`. An organization is the seller, so the facts carry the contact's `orgId`. If it differs from the calling organization, the relationship is unknown and the call can't be allowed.
+
+| Evidence | Oklahoma (§ 775C.5(20)) | Florida (§ 501.059(1)(k)) |
+|---|---|---|
+| Purchase from the same seller before `effectiveAt`, of any age | Exempt | Exempt |
+| Only an inquiry recorded | Unknown | Unknown |
+| Purchase at or after `effectiveAt`, or a future termination date | Unknown | Unknown |
+| Relationship terminated | Not exempt | Unknown, because the source covers a "prior or existing" relationship |
+| No dates, basis `cold` | Not exempt | Not exempt |
+| No dates, any other basis | Unknown | Unknown |
+
+### A7. Engine conventions
+
+`src/engine` implements `evaluate(facts, policySnapshot, effectiveAt)`. All inputs are plain JSON, so a stored decision can be replayed.
+
+- **Calling windows:** both ends are inclusive to the second. 20:00:00 passes and 20:00:01 fails. Windows can't cross midnight.
+- **Frequency windows:** N elapsed hours, including both ends. An attempt exactly 24 hours old still counts.
+- **Daily caps:** from local `startOf('day')` through `effectiveAt`.
+- **Attempts:** those after `effectiveAt` are excluded. Those at exactly `effectiveAt` count, so two requests for the same instant can't miss each other.
+- **Licenses:** valid through the end of the expiry date in the contact's local time.
+- **Timezones:** every candidate must agree, otherwise the answer is unknown. This includes license and relationship expiry.
+- **Evidence order:** coverage, mandatory, statutory, agency, then rule key. The first blocking rule supplies the message.
+- **nextCheckAt:** the earliest time when every time-based rule that isn't ignored would pass, including rules that pass now. A Sunday block therefore gives Monday 08:00, not midnight. It assumes no new attempts and unchanged facts, looks 31 days ahead, and is never a promise. It is null when an unsupported state, an opt-out, a do-not-call result or invalid input is involved.
+- **Invalid input:** malformed facts, rules or policy sets, an invalid timezone, a missing layer, or a duplicate rule key are listed in `problems`. They can never give `allowed`. An opt-out still blocks if the mandatory rule can be read.
+- **Call types:** only `commercial_solicitation` is accepted. Other call types need review, so they can't slip past the solicitation rules.
+
+### A8. Coverage
+
+The prototype covers synthetic consumer insurance solicitations. Coverage depends on the contact's state:
+
+| State | Coverage | Result when no rule blocks or needs review |
+|---|---|---|
+| Oklahoma, Florida | Selected state rules, plus federal and agency rules | `allowed` |
+| Texas | Limited demonstration: federal and agency rules only | `allowed`, with evidence that Texas law was not evaluated |
+| Any other | Unsupported | `review_required` |
+
+Every evaluation starts its evidence with a `COVERAGE` entry that states the limitation. The engine generates it, so `layer`, `policySetId` and `policyVersion` are null, and it is versioned by `ENGINE_VERSION`. Policy rules can't use that key. No exemption removes it. A blocking rule, such as an opt-out, still gives `blocked` in an unsupported state. `nextCheckAt` is null there, because waiting can't resolve missing coverage.
+
+Even a modeled state has only the rules listed in this plan. `allowed` is never a finding that a call is lawful.
+
+### A9. DST test dates are Sundays
+
+2027-03-14 and 2027-11-07 are Sundays, and Agency A blocks Sunday calls. Where the plan says a call on those dates is allowed, the tests use Agency B's policy, which has no Sunday rule, or check the single rule in question.
+
+### A10. Subject identifiers
+
+The shared `subjectSchema` in `src/engine/types.ts` lists the call subjects: `final_expense` and `mortgage_protection`. This is the prototype's modeled subject taxonomy, taken from the demo fixtures. It is not an industry or legal classification, and it doesn't settle what "same subject" means under any statute.
+
+Frequency caps count attempts by subject, so free text would let a respelled subject avoid them. The engine treats an unknown subject, in the request or in past attempts, as invalid facts. In Phase 3, the dial endpoints must validate `subject` with `subjectSchema` and return 400 for anything else. They must not trim, guess or map free text. Adding a subject is a code change.
 
 ## Scope and legal basis
 
@@ -180,9 +235,11 @@ All bodies are validated with Zod. The acting rep comes from an `x-demo-rep` hea
 | POST /api/demo/sandbox | none | 201 a fresh copy of the demo organization for this visitor, set in a cookie | 429 |
 | POST /api/policies/compare (optional) | candidatePolicySetId | 200 total, activeAllowed, candidateAllowed, newlyBlocked[], newlyAllowed[], unchanged | 400, 404 |
 
+`subject` must be one of the identifiers in [A10](#a10-subject-identifiers). Anything else is a 400.
+
 The request hash for idempotency covers contactId, phoneNumberId, rep, subject, callType, productLine and effectiveAt.
 
-Evidence entry shape: { ruleKey, layer, policySetId, policyVersion, applicability, exemption?, check, detail, citation: { label, url }, interpretationNote? }.
+Evidence entry shape (see [A8](#a8-coverage) for the coverage entry): { ruleKey, layer, policySetId, policyVersion, applicability, exemption?, check, detail, citation: { label, url }, interpretationNote? }.
 
 The outcome enum is allowed | blocked | review_required. Blocked and review are still 200s, because the request succeeded and the answer is “no”.
 
