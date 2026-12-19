@@ -15,7 +15,7 @@ export function createDb(connectionString: string) {
   pool.on("error", (error: unknown) => {
     console.error("Idle database connection error:", errorLabel(error));
   });
-  return drizzle({ client: pool, schema });
+  return drizzle({ client: pool, schema, casing: "snake_case" });
 }
 
 export type Database = ReturnType<typeof createDb>;
