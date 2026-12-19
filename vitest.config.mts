@@ -20,6 +20,15 @@ export default defineConfig({
       {
         extends: true,
         test: {
+          name: "ui",
+          include: ["tests/ui/**/*.test.tsx"],
+          environment: "jsdom",
+          env: { DATABASE_URL: "", TEST_DATABASE_URL: "" },
+        },
+      },
+      {
+        extends: true,
+        test: {
           name: "integration",
           include: ["tests/integration/**/*.test.ts"],
           setupFiles: ["tests/integration/setup.ts"],

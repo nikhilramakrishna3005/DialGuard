@@ -57,6 +57,17 @@ const decisionsSchema = z.strictObject({
 });
 export type DecisionsQuery = z.output<typeof decisionsSchema>;
 
+const historySchema = z.strictObject({
+  outcome: z.enum(["allowed", "blocked", "review_required"]).optional(),
+  repId: id.optional(),
+  /** Part of a prospect's name. */
+  search: label(80).optional(),
+  /** The last decision already shown; older ones are returned. */
+  before: id.optional(),
+  limit: decisionsSchema.shape.limit,
+});
+export type HistoryQuery = z.output<typeof historySchema>;
+
 const idempotencyKeySchema = z.string().regex(/^[\x21-\x7e]{1,200}$/);
 
 function parse<S extends z.ZodType>(schema: S, input: unknown): z.output<S> {
@@ -91,6 +102,11 @@ export const parseOptOut = (body: unknown) => parse(optOutSchema, body);
 
 export const parseDecisionsQuery = (params: URLSearchParams) =>
   parse(decisionsSchema, Object.fromEntries(params));
+
+export const parseHistoryQuery = (params: URLSearchParams) =>
+  parse(historySchema, Object.fromEntries(params));
+
+export const parseId = (value: string) => parse(id, value);
 
 export function parseIdempotencyKey(value: string | null): string {
   if (!idempotencyKeySchema.safeParse(value).success) {

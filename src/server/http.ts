@@ -22,10 +22,9 @@ const HEADERS = {
 export const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: HEADERS });
 
-/** Identifies the acting rep, runs the handler and maps its errors. */
-export async function handle(
-  request: Request,
-  run: (actor: Actor) => Promise<Response>,
+/** Refuses everything outside demo mode, runs the handler and maps errors. */
+export async function handleDemo(
+  run: () => Promise<Response>,
 ): Promise<Response> {
   try {
     if (!isDemoMode()) {
@@ -35,6 +34,18 @@ export async function handle(
         "This API is available only in demo mode",
       );
     }
+    return await run();
+  } catch (error) {
+    return errorResponse(error);
+  }
+}
+
+/** The same, for requests made as a rep. */
+export function handle(
+  request: Request,
+  run: (actor: Actor) => Promise<Response>,
+): Promise<Response> {
+  return handleDemo(async () => {
     const repId = z.uuid().toLowerCase().safeParse(request.headers.get(DEMO_REP_HEADER));
     if (!repId.success) {
       throw new ServiceError(
@@ -43,10 +54,8 @@ export async function handle(
         `The ${DEMO_REP_HEADER} header must be a rep id`,
       );
     }
-    return await run(await resolveActor(getDb(), repId.data));
-  } catch (error) {
-    return errorResponse(error);
-  }
+    return run(await resolveActor(getDb(), repId.data));
+  });
 }
 
 export async function readJson(request: Request): Promise<unknown> {

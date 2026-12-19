@@ -1,23 +1,89 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-}
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-figtree), sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-paper: #fbf9f4;
+  --color-ink: #17302a;
+  --color-soft: #52665e;
+  --color-line: #dde2d6;
+  --color-sage: #ecf1e6;
+  --color-leaf: #5d7d63;
+
+  /* Decision colors. Each is paired with an icon and a word, never used alone. */
+  --color-pass: #17694a;
+  --color-pass-soft: #d9eedf;
+  --color-stop: #b0382b;
+  --color-stop-soft: #f8e0da;
+  --color-hold: #f2b63f;
+  --color-hold-soft: #fbebc4;
+  --color-hold-ink: #6b4700;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-rise: rise 0.45s var(--ease-out-soft) both;
+  --animate-breathe: breathe 1.4s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes breathe {
+    50% {
+      opacity: 0.45;
+    }
   }
 }
 
+:root {
+  color-scheme: light;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+button,
+select,
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+summary {
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+:focus-visible {
+  outline: 3px solid #2f6fdb;
+  outline-offset: 3px;
+}
+
+/* On a colored decision panel a blue ring would be hard to see. */
+.on-color :focus-visible {
+  outline-color: currentcolor;
+}
+
+dialog::backdrop {
+  background: rgb(23 48 42 / 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

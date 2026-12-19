@@ -19,8 +19,9 @@ An independent, synthetic-data prototype of an explainable, tenant-aware pre-dia
 ## Commands
 
 - `npm run lint`, `npm run typecheck`, `npm run build`
-- `npm test`: unit tests, no database
+- `npm test`: unit and component tests, no database
 - `npm run test:integration`: requires `TEST_DATABASE_URL`, never uses `DATABASE_URL`
+- `npm run test:e2e`: builds, then runs Playwright on a temporary database on the test branch
 - `npm run db:generate`, `npm run db:migrate`: Drizzle migrations against `DATABASE_URL`
 - `npm run db:migrate:test`: the same migrations against `TEST_DATABASE_URL`
 - `npm run db:seed`: inserts missing demo data into `DATABASE_URL`; never resets
@@ -35,10 +36,15 @@ An independent, synthetic-data prototype of an explainable, tenant-aware pre-dia
 - State coverage is in `src/engine/coverage.ts`, and call subjects are `subjectSchema` in `src/engine/types.ts`. Validate subjects at the API boundary; never accept free text.
 - Bump `ENGINE_VERSION` when a change can alter an evaluation.
 - Services are in `src/server`. Writes take the idempotency key lock, then the contact row lock. Keep that order, and read facts only after the contact lock.
-- Business endpoints go through `handle()` in `src/server/http.ts`, which refuses everything unless `DEMO_MODE=true`. Never bypass it.
+- Business endpoints go through `handle()` in `src/server/http.ts` (or `handleDemo()` for the rep list, which has no rep yet). Both refuse everything unless `DEMO_MODE=true`. Never bypass it.
 - The engine must keep replaying `tests/unit/fixtures/engine-0.2.0.json`. Never regenerate that file.
 - `x-demo-rep` is not authentication. Derive the organization from the rep; never accept one from the client.
 - Tests that need committed data use `useTemporaryDatabase()`, which creates and drops its own database on the test branch.
 - Integration tests leave a small fixture on the test branch (see README). Never add resets.
 - Database access goes through `src/db/client.ts` (`drizzle-orm/neon-serverless`, WebSocket Pool). Do not switch to `neon-http`: it has no interactive transactions.
+- The UI is in `src/components` and `src/ui`. It imports only types from `src/server`, and calls the API through `src/ui/api.ts`.
+- The UI never decides, predicts or hardcodes an outcome. `src/ui/scenarios.ts` holds inputs only.
+- Never word a pass as permission to call. `explanation()` in `src/ui/explain.ts` sets the wording.
+- `src/ui/explain.ts` reads calling hours from evidence text, so update it with any change to that wording in the engine.
+- Keep one idempotency key per authorization intent until a definite answer.
 - Cache Components is enabled, so routes must not export `runtime` or `dynamic`. Node.js is the default runtime. Call `await connection()` in handlers that must run per request.

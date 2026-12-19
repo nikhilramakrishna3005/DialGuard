@@ -167,6 +167,20 @@ This replaces the step order in the transaction section. Authorize, in one read 
 
 **Before any public deployment:** demo mode gives anyone who can reach the API full access to the demo data. It needs access protection, such as Vercel deployment protection, and visitor isolation, so visitors can't see or change each other's data. Neither exists yet. `POST /api/demo/sandbox`, the planned isolation, is not implemented. Never set `DEMO_MODE=true` on an unprotected public deployment.
 
+### A14. Product UI (Phase 4)
+
+This replaces the Phase 4 prompt where they differ.
+
+- **Three screens, not one page with a tab:** Dial, Scenarios and History. Scenarios was added so the main rules can be explored without setting up each call.
+- **Wording:** the statuses are "Checks passed", "Don't call" and "Needs review". "Ready to dial" was dropped because it reads as clearance to call. For the same reason, the UI replaces the engine's sentence for a pass with a fixed one that says it isn't legal clearance.
+- **Read endpoints added:** `GET /api/demo/reps`, `/api/contacts`, `/api/contacts/[id]`, `/api/history` and `/api/decisions/[id]`. They write nothing, are closed unless demo mode is on, and are limited to the rep's organization. The rep list shows only the first demo agency. `GET /api/decisions` is unchanged.
+- **Retries:** the browser keeps one idempotency key per exact call until it gets a definite answer, so retrying after a lost reply can't reserve a second attempt. The key is in memory only. Reloading the page forgets it.
+- **Scenarios state no outcomes:** they hold inputs only, and every result shown comes from the API. The race scenario sends real simultaneous requests on a simulated day with no attempts yet.
+- **Simulated times:** a chosen time is the prospect's local time. Attempts after the evaluated time are labeled as not counted, because the engine ignores them.
+- **Two clocks:** the prospect header always shows their live local time. The decision panel shows the time that was evaluated, marked as a simulated time or a current-time simulation.
+- **Calling hours bar:** it names the configured rules that set the hours for that call, says when a rule may not apply, and states that it is not a general legal window.
+- **Browser tests** run the production build against a temporary database on the test branch.
+
 ## Scope and legal basis
 
 DialGuard is a deterministic pre-dial policy engine on Next.js, TypeScript and Neon Postgres. For each dial request it returns allowed, blocked or review required, with rule-level evidence. It is a one-day prototype with synthetic data and simulated dialing.

@@ -6,7 +6,7 @@ The rules are illustrative, are not legal advice, and need review by qualified c
 
 ## Status
 
-Phases 0 to 3 are in place: the project foundation, 13 tables with database-level guards and synthetic demo data, a pure policy engine in `src/engine`, and transactional services in `src/server` behind four API routes. There is no user interface yet, and dialing is simulated. The full plan is in `docs/implementation-plan.md`.
+Phases 0 to 4 are in place: the project foundation, 13 tables with database-level guards and synthetic demo data, a pure policy engine in `src/engine`, transactional services in `src/server` behind API routes, and the product UI. Dialing is simulated. The full plan is in `docs/implementation-plan.md`.
 
 ## Setup
 
@@ -23,6 +23,16 @@ Phases 0 to 3 are in place: the project foundation, 13 tables with database-leve
 
 `.env.local` is ignored by Git. Never commit connection strings.
 
+## Screens
+
+- **Dial** (`/`): set up a call and see the answer as a live preview. "Simulate call" runs the real authorization and reserves a simulated attempt. Opt-outs are recorded here too.
+- **Scenarios** (`/scenarios`): ready-made comparisons using the seeded data. All are read-only previews except "Two reps, one attempt left", which sends two authorizations at the same time and saves the results.
+- **History** (`/history`): every saved decision, with its checks, sources, versions and stored snapshots.
+
+Simulated calls and opt-outs are saved to the development branch and can't be undone. An opted-out prospect stays opted out.
+
+Screenshots are in `docs/screenshots/phase-4-final`. To regenerate them, run `SCREENSHOTS=1 npm run test:e2e -- screenshots`.
+
 ## Commands
 
 | Command | Purpose |
@@ -30,8 +40,9 @@ Phases 0 to 3 are in place: the project foundation, 13 tables with database-leve
 | `npm run dev` | Start the development server |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Generate route types and run TypeScript |
-| `npm test` | Run unit tests; no database needed |
+| `npm test` | Run unit and component tests; no database needed |
 | `npm run test:integration` | Run integration tests against `TEST_DATABASE_URL` |
+| `npm run test:e2e` | Build, then run browser tests on a temporary database. Needs `npx playwright install chromium` once |
 | `npm run build` | Create a production build |
 | `npm run db:generate` | Generate a migration from `src/db/schema.ts` |
 | `npm run db:migrate` | Apply migrations to `DATABASE_URL` |
@@ -52,7 +63,7 @@ Known issue: `npm audit` reported 4 moderate advisories from an old `esbuild` us
 
 ## API
 
-Every request needs an `x-demo-rep` header with a rep id. **This is a demo convenience, not authentication:** anyone can send any id. The organization is looked up from the rep. The API works only when `DEMO_MODE=true`.
+Requests need an `x-demo-rep` header with a rep id. **This is a demo convenience, not authentication:** anyone can send any id. The organization is looked up from the rep. The API works only when `DEMO_MODE=true`.
 
 | Route | Purpose |
 |---|---|
@@ -60,6 +71,10 @@ Every request needs an `x-demo-rep` header with a rep id. **This is a demo conve
 | `POST /api/dial/authorize` | Decide, and reserve an attempt if allowed. Needs an `Idempotency-Key` header |
 | `POST /api/opt-outs` | Record a contact-wide or number-specific opt-out |
 | `GET /api/decisions` | List a contact's decisions, newest first |
+| `GET /api/decisions/[id]` | The stored input and policy snapshots for one decision |
+| `GET /api/history` | The organization's decisions, with filters and paging |
+| `GET /api/contacts`, `GET /api/contacts/[id]` | Prospects, then one prospect's attempts and call requests |
+| `GET /api/demo/reps` | The reps a visitor can act as. The only route here that needs no `x-demo-rep` |
 
 A request can set `effectiveAt` to try another time. The result then has `simulatedTime: true` and never clears a call now.
 
@@ -91,7 +106,7 @@ Never set `DEMO_MODE=true` on an unprotected public deployment.
 
 Integration tests run against real Postgres and take about 3 minutes.
 
-The service and API suites need committed data on several connections. Each creates its own database on the test branch, named `dialguard_test_` and a random id, then migrates it, seeds it and drops it at the end. They never drop anything else. An interrupted run can leave one behind, which is safe to delete.
+The service, API and browser suites need committed data on several connections. Each creates its own database on the test branch, named `dialguard_test_` and a random id, then migrates it, seeds it and drops it at the end. They never drop anything else. An interrupted run can leave one behind, which is safe to delete.
 
 The other suites use the branch's main database, and almost all of those tests roll back. The policy locking test needs two connections, so it commits its setup and leaves one organization named `Test org (lock test)` with one activated policy set on the test branch per run. Activated policies cannot be deleted, by design.
 
